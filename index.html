@@ -63,24 +63,17 @@
 @media(max-width:900px){.lab-roadmap{padding:70px 0}.lab-roadmap-header{display:block}.lab-roadmap-header p{margin-top:18px}.lab-roadmap-grid{grid-template-columns:1fr;gap:12px}.lab-roadmap-card{min-height:200px}}
 @media(prefers-reduced-motion:reduce){.portfolio-focus-service,.lab-roadmap-card{transition:none}.portfolio-focus-service:hover,.lab-roadmap-card:hover{transform:none}}
 </style><style id="pm-home-lab-burst">
-/* Acesso rápido ao laboratório: uma explosão curta antes da reconstrução Swarm. */
-.lab-entrada.is-active{isolation:isolate;overflow:hidden;background:radial-gradient(circle at 50% 50%,#0e343d 0%,#071116 45%,#030709 100%)}
-.lab-entrada.is-active::before{content:"";position:absolute;z-index:1;left:50%;top:50%;width:170px;height:170px;border:2px solid #b9e5ee;border-radius:50%;transform:translate(-50%,-50%) scale(.05);box-shadow:0 0 35px #79b7c8,inset 0 0 38px rgba(233,173,120,.43);animation:pm-home-shockwave .41s cubic-bezier(.2,.75,.25,1) both;pointer-events:none}
-.lab-entrada.is-active::after{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 50% 50%,rgba(241,250,252,.84),rgba(121,183,200,.3) 19%,rgba(233,173,120,.08) 33%,transparent 56%);animation:pm-home-explosion .43s ease-out both;pointer-events:none}
-.lab-entrada.is-active .lab-entrada__miolo{z-index:3;animation:pm-home-label .4s ease both}
-/* A entrada não exibe números, legendas ou informações: apenas a explosão. */
+/* Concentração de luz antes da expansão no Lab */
+.lab-entrada.is-active{overflow:hidden;background:#03090c}
 .lab-entrada.is-active .lab-entrada__miolo{display:none!important}
-
-.lab-entrada.is-active .lab-entrada__orbit{width:88px;height:88px;margin:2px 0 8px;border-color:rgba(160,220,232,.6);box-shadow:0 0 24px rgba(121,183,200,.29)}
-.lab-entrada.is-active .lab-entrada__barra,.lab-entrada.is-active #lab-entrada-progresso,.lab-entrada.is-active #lab-entrada-etapa,.lab-entrada.is-active #lab-pular-entrada{display:none}
-.lab-entrada.is-active .lab-entrada__miolo>strong{font-size:13px;letter-spacing:.16em;color:#f6f3ec}
-@keyframes pm-home-shockwave{0%{opacity:0;transform:translate(-50%,-50%) scale(.06)}28%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(9)}}
-@keyframes pm-home-explosion{0%{opacity:0;transform:scale(.2)}37%{opacity:1}100%{opacity:0;transform:scale(1.9)}}
-@keyframes pm-home-label{from{opacity:0;transform:scale(.84)}to{opacity:1;transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){.lab-entrada.is-active::before,.lab-entrada.is-active::after,.lab-entrada.is-active .lab-entrada__miolo{animation:none}}
+.lab-entrada.is-active::before,.lab-entrada.is-active::after{content:"";position:absolute;width:46vmax;aspect-ratio:1;border-radius:50%;animation:convergir .68s cubic-bezier(.55,0,.85,.4) both}
+.lab-entrada.is-active::before{border:1px solid #91d7e6;box-shadow:0 0 60px #69dafa88,inset 0 0 55px #7cdfff66}
+.lab-entrada.is-active::after{background:radial-gradient(white 1%,#b4f4ff 3%,#51bcdf88 8%,#458db933 24%,transparent 68%);animation-name:nucleo}
+@keyframes convergir{from{opacity:0;transform:scale(1.7)}65%{opacity:.65}to{transform:scale(.025)}}
+@keyframes nucleo{from{opacity:0;transform:scale(1.6)}to{opacity:1;transform:scale(.52)}}
 </style>
-<link rel="prefetch" href="projetos/entrada-swarm.css" as="style">
-<link rel="prefetch" href="projetos/entrada-swarm.js" as="script">
+<link rel="prefetch" href="projetos/entrada-swarm.css?v=cosmos1" as="style">
+<link rel="prefetch" href="projetos/entrada-swarm.js?v=cosmos1" as="script">
 </head>
 <body>
 <header>
@@ -1433,54 +1426,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const botao = document.getElementById("project-lab-watch-intro");
   const painel = document.getElementById("lab-entrada");
   if (!botao || !painel) return;
-  const barra = document.getElementById("lab-entrada-barra");
-  const progresso = document.getElementById("lab-entrada-progresso");
-  const etapa = document.getElementById("lab-entrada-etapa");
-  const pular = document.getElementById("lab-pular-entrada");
-  const duracaoPadrao = 390; // Carregamento visual silencioso.
-  let ativo = false;
-  let concluido = false;
-  let quadro = 0;
-  let seguranca = 0;
-  let inicio = 0;
-
-  function mostrar(percentual) {
-    const valor = Math.max(0, Math.min(100, Math.round(percentual * 100)));
-    if (barra) barra.style.width = valor + "%";
-    if (progresso) progresso.textContent = valor + "%";
-    if (etapa) etapa.textContent = valor < 25 ? "Verificando componentes…"
-      : valor < 60 ? "Sincronizando interface…"
-      : valor < 95 ? "Preparando o laboratório…" : "Acesso liberado.";
-  }
-  function entrar() {
-    if (concluido) return;
-    concluido = true;
-    cancelAnimationFrame(quadro);
-    clearTimeout(seguranca);
-    mostrar(1);
-    try { sessionStorage.setItem("pm.lab.entradaVindaDaHome", String(Date.now())); } catch (_) {}
-    window.location.assign("projetos/");
-  }
-  function animar(agora) {
-    if (concluido) return;
-    const tempo = (agora - inicio) / duracaoPadrao;
-    mostrar(tempo);
-    if (tempo >= 1) { entrar(); return; }
-    quadro = requestAnimationFrame(animar);
-  }
+  function entrar(){ location.assign("projetos/"); }
   botao.addEventListener("click", () => {
-    if (ativo) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { entrar(); return; }
-    ativo = true;
-    botao.disabled = true;
-    painel.style.display = "grid";
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches) return entrar();
+    botao.disabled=true;
     painel.classList.add("is-active");
-    painel.setAttribute("aria-hidden", "false");
-    inicio = performance.now();
-    seguranca = window.setTimeout(entrar, 1100);
-    quadro = requestAnimationFrame(animar);
+    setTimeout(entrar,680);
   });
-  pular?.addEventListener("click", entrar);
+  window.addEventListener("pageshow",()=>{
+    botao.disabled=false;
+    painel.classList.remove("is-active");
+  });
 });
 </script>
 </body>
