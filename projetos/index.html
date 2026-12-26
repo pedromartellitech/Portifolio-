@@ -1555,6 +1555,127 @@ body.portfolio-viewer-open { overflow: hidden; }
 @media(max-width:720px){.pmr-root .pmr-intro{flex-direction:column;align-items:flex-start}}
 
 </style>
+<style id="pmos-swarm-essay-css">
+
+/* ================================================================
+   PM.OS • SWARM LAB (implementação original / sem extensões externas)
+   Efeito localizado na área de projetos e ativado apenas pelo usuário.
+   ================================================================ */
+.project-interface{position:relative;isolation:isolate;}
+.swarm-trigger{
+    margin-left:auto;display:inline-flex;align-items:center;justify-content:center;
+    gap:9px;min-width:0;min-height:32px;padding:8px 12px;
+    border:1px solid rgba(121,183,200,.38);background:rgba(9,21,25,.88);
+    color:#b5e0e9;font-size:.56rem;font-weight:800;letter-spacing:.11em;
+    cursor:pointer;transition:background .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.swarm-trigger:hover,.swarm-trigger:focus-visible{
+    background:rgba(36,76,87,.34);border-color:rgba(121,183,200,.75);
+    box-shadow:inset 0 0 18px rgba(121,183,200,.065),0 0 20px rgba(121,183,200,.1);
+}
+.swarm-trigger:disabled{cursor:wait;opacity:.48}
+.swarm-trigger .swarm-trigger__symbol{font-size:14px;line-height:1;color:#e9ad78}
+.swarm-trigger small{color:#6b9ba9;font-size:.48rem;font-weight:700;letter-spacing:.06em}
+.swarm-overlay{position:absolute;inset:0;z-index:80;overflow:hidden;pointer-events:none}
+.swarm-overlay__hud{
+    position:absolute;left:50%;top:5px;transform:translateX(-50%);z-index:83;
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    padding:9px 12px;max-width:96%;white-space:nowrap;
+    background:rgba(7,15,18,.95);border:1px solid rgba(121,183,200,.35);
+    color:#e0eef1;box-shadow:0 8px 28px rgba(0,0,0,.35);
+    font:700 10px/1.2 Consolas,monospace;letter-spacing:.12em;
+}
+.swarm-overlay__hud span{color:#90cbd8}
+.swarm-overlay__hud button{
+    pointer-events:auto;border:1px solid rgba(233,173,120,.35);background:rgba(233,173,120,.08);
+    color:#efc09a;padding:6px 8px;font:inherit;cursor:pointer;
+}
+.swarm-overlay__hud button:hover,.swarm-overlay__hud button:focus-visible{background:rgba(233,173,120,.23)}
+.swarm-overlay__blueprint{position:absolute;inset:0;z-index:0;
+    background:linear-gradient(rgba(121,183,200,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(121,183,200,.025) 1px,transparent 1px);
+    background-size:32px 32px;opacity:.45;pointer-events:none}
+.swarm-concealed{visibility:hidden!important}
+.swarm-agent{
+    --swarm-accent:#79b7c8;position:absolute;left:0;top:0;z-index:82;
+    width:21px;height:25px;transform:translate(-40px,-40px);pointer-events:none;
+    transition:transform .46s cubic-bezier(.18,.76,.28,1);
+    color:var(--swarm-accent);filter:drop-shadow(0 1px 7px rgba(0,0,0,.8));
+}
+.swarm-agent__cursor{display:block;width:22px;height:24px;overflow:visible}
+.swarm-agent__badge{
+    position:absolute;top:18px;left:14px;padding:4px 6px;
+    background:rgba(6,12,15,.92);border:1px solid var(--swarm-accent);
+    color:#f1f6f7;white-space:nowrap;font:700 9px/1 Consolas,monospace;
+    letter-spacing:.075em;transform:rotate(-2deg);
+}
+.swarm-agent__badge:before{content:"";display:inline-block;width:5px;height:5px;margin-right:5px;border-radius:50%;background:var(--swarm-accent)}
+.swarm-trace{position:absolute;z-index:81;box-sizing:border-box;pointer-events:none;
+    border:1px solid rgba(121,183,200,.8);
+    background:linear-gradient(130deg,rgba(121,183,200,.035),rgba(233,173,120,.025));
+    box-shadow:inset 0 0 0 1px rgba(121,183,200,.07),0 0 18px rgba(121,183,200,.07);
+    animation:swarm-trace-in .44s ease both;
+}
+.swarm-trace:before,.swarm-trace:after{content:"";position:absolute;width:9px;height:9px;border-color:#e9ad78;border-style:solid}
+.swarm-trace:before{top:-2px;left:-2px;border-width:2px 0 0 2px}
+.swarm-trace:after{bottom:-2px;right:-2px;border-width:0 2px 2px 0}
+.swarm-trace__label{position:absolute;left:7px;top:-17px;padding:2px 6px;
+    background:#0a191d;border:1px solid rgba(121,183,200,.4);color:#acdfe9;
+    white-space:nowrap;font:700 9px/1.2 Consolas,monospace;letter-spacing:.08em}
+.swarm-trace--done{opacity:0;transition:opacity .3s ease}
+@keyframes swarm-trace-in{0%{opacity:.15;clip-path:inset(0 100% 0 0)}100%{opacity:1;clip-path:inset(0 0 0 0)}}
+@media(max-width:940px){.swarm-trigger{margin-left:0}.swarm-trigger small{display:none}}
+@media(max-width:620px){
+ .swarm-overlay__hud{left:12px;right:12px;transform:none;justify-content:space-between;font-size:9px}
+ .swarm-agent__badge{font-size:8px;padding:3px 4px}
+}
+@media(prefers-reduced-motion:reduce){
+ .swarm-agent,.swarm-trace,.swarm-trigger{animation:none!important;transition:none!important}
+}
+/* ================================================================
+   PM.OS • Reflexões autorais — tecnologia e sociedade
+   ================================================================ */
+.pmos-essay{
+    position:relative;isolation:isolate;overflow:hidden;
+    margin:42px 0 36px;padding:clamp(24px,4.4vw,54px);
+    border:1px solid rgba(121,183,200,.2);
+    background:linear-gradient(125deg,#0b1519 2%,#0b0d10 67%,#1c1312 100%);
+}
+.pmos-essay:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,#79b7c8,transparent 50%,#c66a4a);opacity:.75}
+.pmos-essay:after{content:"";position:absolute;top:-110px;right:-120px;width:440px;height:440px;
+    background:radial-gradient(circle,rgba(198,106,74,.085),transparent 70%);z-index:-1;pointer-events:none}
+.pmos-essay__top{display:flex;align-items:center;justify-content:space-between;gap:16px;
+    margin-bottom:24px;color:#94abb1;font:700 10px/1.5 Consolas,monospace;letter-spacing:.15em}
+.pmos-essay__top b{color:#e6b895;font-weight:700}
+.pmos-essay__body{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(25px,5vw,74px)}
+.pmos-essay__intro h2{max-width:600px;margin:0 0 21px;color:#f0f3f3;
+    font:600 clamp(28px,3.2vw,47px)/1.06 Georgia,'Times New Roman',serif;letter-spacing:-.045em}
+.pmos-essay__intro h2 span{color:#e9ad78}
+.pmos-essay__intro>p{color:#92b1ba;font:400 12px/1.8 Arial,sans-serif;margin:0 0 22px;max-width:380px}
+.pmos-essay__emphasis{margin-top:28px;border-left:2px solid #c66a4a;padding:9px 0 9px 19px;
+    color:#e5c3a3;font:italic 19px/1.45 Georgia,serif;max-width:400px}
+.pmos-essay__text{border-left:1px solid rgba(121,183,200,.16);padding-left:clamp(20px,3vw,40px)}
+.pmos-essay__text>p,.pmos-essay__expanded p{color:#c6d1d3;font:400 13px/1.83 Arial,Helvetica,sans-serif;margin:0 0 15px}
+.pmos-essay__more{border-top:1px solid rgba(255,255,255,.1);margin-top:18px;padding-top:18px}
+.pmos-essay__more>summary{display:inline-flex;align-items:center;gap:10px;cursor:pointer;
+    list-style:none;color:#edbb92;font:700 11px/1.35 Consolas,monospace;letter-spacing:.12em;
+    border:1px solid rgba(233,173,120,.3);background:rgba(233,173,120,.06);padding:11px 14px}
+.pmos-essay__more>summary:hover,.pmos-essay__more>summary:focus-visible{background:rgba(233,173,120,.13)}
+.pmos-essay__more>summary::-webkit-details-marker{display:none}
+.pmos-essay__more>summary:after{content:"+";font-size:14px;margin-left:8px}
+.pmos-essay__more[open]>summary:after{content:"−"}
+.pmos-essay__expanded{padding:19px 0 0}
+.pmos-essay__expanded p:last-child{font-weight:700;color:#f2e7d9}
+.pmos-essay__end{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    margin-top:24px;padding-top:17px;border-top:1px solid rgba(255,255,255,.085);
+    color:#8c9da2;font:700 9px/1.6 Consolas,monospace;letter-spacing:.16em}
+@media(max-width:860px){.pmos-essay__body{grid-template-columns:1fr;gap:30px}
+ .pmos-essay__text{border-left:0;border-top:1px solid rgba(121,183,200,.16);padding:24px 0 0}}
+@media(max-width:620px){.pmos-essay__top{align-items:flex-start;flex-direction:column}
+ .pmos-essay__emphasis{font-size:17px}}
+
+</style>
 </head>
 
 <body>
@@ -1639,6 +1760,10 @@ body.portfolio-viewer-open { overflow: hidden; }
                         <button class="filter is-active" type="button" data-filter="all">TODOS</button>
                         <button class="filter" type="button" data-filter="system">SISTEMAS</button>
                         <button class="filter" type="button" data-filter="web">WEB</button>
+                        <button class="swarm-trigger" id="swarm-rebuild-trigger" type="button" aria-label="Reconstruir visualmente a área de projetos com cursores animados" title="Animação inspirada no Swarm Rebuild">
+                            <span class="swarm-trigger__symbol" aria-hidden="true">✳</span>
+                            <span>SWARM REBUILD</span><small>RECONSTRUIR</small>
+                        </button>
                     </div>
 
                     <div class="project-list" id="project-list">
@@ -1803,6 +1928,14 @@ body.portfolio-viewer-open { overflow: hidden; }
                         </div>
                     </div>
                 </article>
+                <div class="swarm-overlay" id="swarm-overlay" hidden aria-hidden="true">
+                    <div class="swarm-overlay__blueprint" aria-hidden="true"></div>
+                    <div class="swarm-overlay__hud">
+                        <span>PM.OS / SWARM REBUILD · MONTAGEM VISUAL</span>
+                        <button id="swarm-skip" type="button">PULAR ↗</button>
+                    </div>
+                    <div id="swarm-stage" aria-hidden="true"></div>
+                </div>
             </section>
             <div class="pmr-root" id="modulos-profissionais"><div class="pmr-intro"><div><div class="pmr-eyebrow">PM.OS / ENGENHARIA E APRESENTAÇÃO PROFISSIONAL</div><h2>Explore <span>minhas soluções.</span></h2><p>Dois módulos complementares: uma rota rápida para recrutadores e uma leitura técnica dos sistemas. Selecione um foco e navegue pelas evidências.</p></div><div class="pmr-shortcuts"><a href="#modo-recrutador">MODO RECRUTADOR ↓</a><a href="#raio-x">RAIO-X TÉCNICO ↓</a></div></div><section class="pmr-section" id="modo-recrutador"><div class="pmr-section-top"><div><div class="pmr-eyebrow">PM.OS / CENTRAL DE APRESENTAÇÃO</div><h2>Modo <span>Recrutador.</span></h2><p>Apresentação por área profissional, com projetos, evidências e experiências reais.</p></div><div class="pmr-number">MÓDULO / 01</div></div>
 <div aria-label="Escolher área profissional" class="pmr-role-bar" role="group"><button aria-pressed="true" class="pmr-role" data-role="dev" type="button">Desenvolvimento</button><button aria-pressed="false" class="pmr-role" data-role="dados" type="button">Dados</button><button aria-pressed="false" class="pmr-role" data-role="arq" type="button">Arquitetura</button><button aria-pressed="false" class="pmr-role" data-role="gestao" type="button">Gestão</button></div>
@@ -1838,6 +1971,34 @@ body.portfolio-viewer-open { overflow: hidden; }
 </div>
 </div>
 </section>
+
+            <section class="pmos-essay" id="reflexao-ia-trabalho" aria-labelledby="pmos-essay-title">
+                <div class="pmos-essay__top"><span>PM.OS / REFLEXÕES AUTORAIS / TECNOLOGIA &amp; SOCIEDADE</span><b>UM OLHAR ALÉM DO CÓDIGO</b></div>
+                <div class="pmos-essay__body">
+                    <div class="pmos-essay__intro">
+                        <h2 id="pmos-essay-title">Inteligência artificial: <span>a quem serve a revolução?</span></h2>
+                        <p>Uma reflexão sobre o impacto da inovação no mundo do trabalho e a responsabilidade social de quem desenvolve tecnologia.</p>
+                        <div class="pmos-essay__emphasis">“A tecnologia deve servir à sociedade, e não tornar as pessoas descartáveis em nome da produtividade.”</div>
+                    </div>
+                    <div class="pmos-essay__text">
+                        <p>A inteligência artificial está revolucionando as empresas. Mas a quem essa revolução realmente beneficia?</p>
+                        <p>Enquanto organizações celebram a automação, a redução de custos e o aumento da produtividade, pouco se discute sobre as consequências dessas transformações para os trabalhadores.</p>
+                        <details class="pmos-essay__more" id="pmos-essay-more">
+                            <summary>LER REFLEXÃO COMPLETA</summary>
+                            <div class="pmos-essay__expanded">
+                                <p>Se a tecnologia permite produzir mais em menos tempo, por que esse avanço não se traduz necessariamente em melhores condições de trabalho, redução de jornadas e maior qualidade de vida?</p>
+                                <p>O problema não está necessariamente na inteligência artificial, mas nos interesses que orientam sua implementação.</p>
+                                <p>Precisamos questionar um modelo de inovação que mede seu sucesso exclusivamente pela eficiência operacional e pela rentabilidade, deixando em segundo plano o desenvolvimento humano.</p>
+                                <p>Como profissional de tecnologia, acredito que nossa responsabilidade não termina na construção de sistemas. Ela também envolve questionar as estruturas que esses sistemas sustentam.</p>
+                                <p>A tecnologia deve servir à sociedade, e não tornar as pessoas descartáveis em nome da produtividade.</p>
+                                <p>Afinal, estamos construindo um futuro melhor ou apenas tornando mais eficiente um modelo que já precisa ser questionado?</p>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+                <div class="pmos-essay__end"><span>PEDRO MARTELLI / REFLEXÃO AUTORAL</span><span>INOVAÇÃO RESPONSÁVEL · PESSOAS EM PRIMEIRO LUGAR</span></div>
+            </section>
+
         <section class="lab-forward" aria-label="Próximos projetos">
  <span class="lab-forward__label">PRÓXIMAS EXPLORAÇÕES / EM PLANEJAMENTO</span>
  <strong>DATA INTELLIGENCE HUB <em>·</em> ARCHFLOW <em>·</em> QUANTUM LAB</strong>
@@ -3285,6 +3446,130 @@ body.portfolio-viewer-open { overflow: hidden; }
   document.querySelectorAll('[data-arch]').forEach(b=>b.addEventListener('click',()=>{arch=b.dataset.arch;node=0;renderArch()}));
   document.querySelectorAll('[data-node]').forEach(b=>b.addEventListener('click',()=>{node=Number(b.dataset.node);renderArch()}));
   renderRecruit();renderArch();
+})();
+
+</script>
+<script id="pmos-swarm-runtime">
+
+/* SWARM LAB — efeito original e limitado à área de projetos. Nenhuma dependência. */
+(() => {
+  "use strict";
+  const section = document.querySelector('.project-interface');
+  const start = document.getElementById('swarm-rebuild-trigger');
+  const overlay = document.getElementById('swarm-overlay');
+  const stage = document.getElementById('swarm-stage');
+  const skip = document.getElementById('swarm-skip');
+  if (!section || !start || !overlay || !stage || !skip) return;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const agents = [
+    {name:'PM.OS / DEV', color:'#79b7c8'},
+    {name:'DESIGN / UI', color:'#e9ad78'},
+    {name:'DADOS / BI', color:'#a6d5b7'},
+    {name:'ARQUITETURA', color:'#bc9be0'},
+    {name:'BUILD / SYS', color:'#e7a1b1'}
+  ];
+  let counter = 0;
+  let busy = false;
+  let concealed = [];
+  let pointerNodes = [];
+
+  function restore() {
+    counter++;
+    concealed.forEach(el => el.classList.remove('swarm-concealed'));
+    concealed = [];
+    stage.replaceChildren();
+    pointerNodes = [];
+    overlay.hidden = true;
+    overlay.setAttribute('aria-hidden', 'true');
+    start.disabled = false;
+    start.removeAttribute('aria-busy');
+    busy = false;
+  }
+  function wait(ms) { return new Promise(done => window.setTimeout(done, ms)); }
+  function bounds(el) {
+    const base = section.getBoundingClientRect();
+    const b = el.getBoundingClientRect();
+    return {x:b.left-base.left, y:b.top-base.top,
+      w:Math.max(8,b.width), h:Math.max(8,b.height)};
+  }
+  function makePointer(meta, index) {
+    const el = document.createElement('div');
+    el.className = 'swarm-agent';
+    el.style.setProperty('--swarm-accent', meta.color);
+    el.style.transform = 'translate('+(34+index*22)+'px, 20px)';
+    el.innerHTML = `<svg class="swarm-agent__cursor" viewBox="0 0 24 30" fill="none" aria-hidden="true"><path d="M3 2v22l5.7-6 4.2 9 4.2-2-4.5-8.4h8L3 2Z" fill="currentColor" stroke="#071014" stroke-width="1.3"/></svg><span class="swarm-agent__badge"></span>`;
+    el.querySelector('.swarm-agent__badge').textContent = meta.name;
+    stage.appendChild(el);
+    return el;
+  }
+  async function drawTarget(target, index, runId) {
+    await wait(index * 225 + 110);
+    if (runId !== counter || !busy) return;
+    const rect = bounds(target);
+    if (rect.w < 8 || rect.h < 8) {
+      target.classList.remove('swarm-concealed'); return;
+    }
+    const pointer = pointerNodes[index % pointerNodes.length];
+    const px = Math.max(6,Math.min(section.clientWidth-40,rect.x+Math.min(45,rect.w*.2)));
+    const py = Math.max(12,Math.min(section.clientHeight-50,rect.y+Math.min(38,rect.h*.25)));
+    pointer.style.transform = `translate(${px}px, ${py}px)`;
+    const frame = document.createElement('div');
+    frame.className='swarm-trace';
+    frame.style.left=rect.x+'px';frame.style.top=rect.y+'px';
+    frame.style.width=rect.w+'px';frame.style.height=rect.h+'px';
+    const tag=document.createElement('span');tag.className='swarm-trace__label';
+    tag.textContent='LAYOUT / '+Math.round(rect.w)+' × '+Math.round(rect.h);
+    frame.appendChild(tag);stage.appendChild(frame);
+    await wait(425);
+    if (runId !== counter || !busy) { frame.remove(); return; }
+    target.classList.remove('swarm-concealed');
+    if (target.animate && !motion.matches) {
+      target.animate([{opacity:0,filter:'blur(4px)',transform:'translateY(5px)'},{opacity:1,filter:'blur(0)',transform:'translateY(0)'}],
+        {duration:360,easing:'ease-out'});
+    }
+    frame.classList.add('swarm-trace--done');
+    await wait(310);
+    frame.remove();
+  }
+  async function play() {
+    if (busy) return;
+    if (motion.matches) {
+      start.textContent='MOVIMENTO REDUZIDO ATIVO';
+      window.setTimeout(()=>{start.innerHTML='<span class="swarm-trigger__symbol" aria-hidden="true">✳</span><span>SWARM REBUILD</span><small>RECONSTRUIR</small>';},1600);
+      return;
+    }
+    const selectors=[
+      '.project-filters',
+      '.project-list .project-row:nth-child(1)',
+      '.project-list .project-row:nth-child(2)',
+      '.project-list .project-row:nth-child(3)',
+      '.project-list .project-row:nth-child(4)',
+      '.project-list-footer',
+      '.project-focus .focus-topline',
+      '.project-focus .focus-preview',
+      '.project-focus .focus-copy'
+    ];
+    const all=selectors.map(sel=>section.querySelector(sel)).filter(Boolean);
+    const visible=all.filter(el=>{const r=el.getBoundingClientRect();const cs=window.getComputedStyle(el);
+      return r.width>5 && r.height>5 && cs.display!=='none' && cs.visibility!=='hidden';});
+    if (!visible.length) return;
+    busy=true;
+    const runId=++counter;
+    start.disabled=true;start.setAttribute('aria-busy','true');
+    overlay.hidden=false;overlay.setAttribute('aria-hidden','false');
+    stage.replaceChildren();
+    concealed=visible;
+    pointerNodes=agents.map(makePointer);
+    visible.forEach(el=>el.classList.add('swarm-concealed'));
+    await Promise.all(visible.map((el,i)=>drawTarget(el,i,runId)));
+    if (runId!==counter || !busy) return;
+    await wait(280);
+    if (runId===counter && busy) restore();
+  }
+  start.addEventListener('click',play);
+  skip.addEventListener('click',restore);
+  document.addEventListener('visibilitychange',()=>{if (document.hidden && busy) restore();});
+  window.addEventListener('pagehide',()=>{if(busy)restore()});
 })();
 
 </script>
