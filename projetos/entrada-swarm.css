@@ -18,7 +18,7 @@
 .pm-entry__burst{position:absolute;inset:0;pointer-events:none;z-index:5}
 .pm-entry__burst canvas{width:100%;height:100%}
 .pm-entry.pm-entry--building{pointer-events:none}
-.pm-entry__agents{position:absolute;inset:0;z-index:8;pointer-events:none}
+.pm-entry__agents{position:absolute;inset:0;overflow:clip;z-index:100;pointer-events:none}
 .pm-entry__agent{position:absolute;top:0;left:0;width:24px;height:29px;opacity:0;will-change:transform,opacity;
  color:var(--agent-color,#79b7c8);filter:drop-shadow(0 0 7px currentColor)}
 .pm-entry__agent svg{display:block;width:24px;height:29px;overflow:visible}
@@ -37,3 +37,7 @@ body.pmos-rebuilding .pmos-build-pending{visibility:hidden!important;opacity:0!i
  body.pmos-rebuilding .pmos-build-pending{opacity:1!important;visibility:visible!important;clip-path:none!important;filter:none!important;transform:none!important}
 }
 body.pmos-rebuilding .pmos-frame-hidden{opacity:0!important;pointer-events:none}
+.pm-entry.pm-entry--building .pm-entry__backdrop{transition-duration:.62s}
+.pm-entry.pm-entry--building{transition:background-color .45s}
+.pm-entry__trace{box-sizing:border-box}
+@media print{.pm-entry,.pm-entry__agents{display:none!important}}
