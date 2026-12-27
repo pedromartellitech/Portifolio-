@@ -20,10 +20,10 @@
     .project-focus > :not(.focus-copy), .focus-copy > *,
     .pmr-intro > *, .pmr-section-top, .pmr-role-bar, .pmr-recruit-grid > *,
     .pmr-steps, .pmr-arch-grid > *, .mapa-lab__intro, .mapa-lab__grid > *,
-    .pmos-essay__top, .pmos-essay__body > *, .pmos-essay__end,
+
     .lab-forward > *, .lab-footer > *
   `);
-  const frames=".central,.project-interface,.navigator-meta,.pmr-section,.mapa-lab,.pmos-essay,.lab-forward,.lab-footer";
+  const frames=".central,.project-interface,.navigator-meta,.pmr-section,.mapa-lab,.lab-forward,.lab-footer";
   const pending="pmos-build-pending";
   const queue=new Set(),active=new Set();
   let observer,timer,started=false,stopped=false,serial=0;
@@ -71,6 +71,11 @@
     layer.append(box,a);
     const big=el.matches("h1 span")||r.height>160;
     const duration=big?1470:1120;
+    setTimeout(()=>{
+      const rect=el.getBoundingClientRect();
+      if(!stopped && rect.bottom>0 && rect.top<innerHeight)
+        document.dispatchEvent(new CustomEvent("pm:build",{detail:{i,big}}));
+    },duration*.2);
     const ease="cubic-bezier(.33,.08,.22,1)";
     const top=Math.max(y,-area.top+8);
     const move=(px,py,opacity)=>({transform:"translate("+px+"px,"+py+"px)",opacity});
@@ -126,6 +131,7 @@
       pump();
     },1280);
     setTimeout(()=>root.remove(),2450);
+    document.dispatchEvent(new Event("pm:burst"));
     supernova();
   }catch(error){stop();console.warn(error)}
 
