@@ -3,6 +3,9 @@
   "use strict";
   const root=document.getElementById("pm-entry");
   const shell=document.getElementById("lab-shell");
+  const u=new URL(location.href);
+  const fromHome=u.searchParams.get('entrada')==='luz';
+  if(fromHome){u.searchParams.delete('entrada');try{history.replaceState(history.state,'',u)}catch{}}
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   if(!root)return;
   if(!shell || reduced.matches || !root.animate || !window.IntersectionObserver ||
@@ -14,7 +17,7 @@
   const burst=root.querySelector(".pm-entry__burst");
   const layer=root.querySelector(".pm-entry__agents");
   const pieces=shell.querySelectorAll(`
-    .lab-header > *, .navigator-kicker, .navigator-head h1 > span, .navigator-meta > *,
+    .navigator-kicker, .navigator-head h1 > span, .navigator-meta > *,
     .central__heading, .central__tool, .central__telemetria > span, .central__shortcuts,
     .project-filters, .project-list > .project-row, .project-list-footer,
     .project-focus > :not(.focus-copy), .focus-copy > *,
@@ -79,8 +82,7 @@
       document.dispatchEvent(new CustomEvent("pm:build",{detail:{i,big,phase,x}}));
     }
     cue("approach");
-    setTimeout(()=>cue("lock"),duration*.2);
-    if(big)setTimeout(()=>cue("done"),duration*.85);
+
     const top=Math.max(y,-area.top+8);
     const move=(px,py,opacity)=>({transform:"translate("+px+"px,"+py+"px)",opacity});
     const fromX=i<count?vw/2-area.left:x+Math.min(r.width*.45,95);
@@ -133,10 +135,9 @@
       root.classList.add("pm-entry--building");
       started=true;
       pump();
-    },1280);
-    setTimeout(()=>root.remove(),2450);
-    document.dispatchEvent(new Event("pm:burst"));
-    supernova();
+    },fromHome?90:1280);
+    setTimeout(()=>root.remove(),fromHome?660:2450);
+    if(!fromHome){document.dispatchEvent(new Event("pm:burst"));supernova()}
   }catch(error){stop();console.warn(error)}
 
   function supernova(){
