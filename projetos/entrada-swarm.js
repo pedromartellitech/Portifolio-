@@ -71,12 +71,16 @@
     layer.append(box,a);
     const big=el.matches("h1 span")||r.height>160;
     const duration=big?1470:1120;
-    setTimeout(()=>{
-      const rect=el.getBoundingClientRect();
-      if(!stopped && rect.bottom>0 && rect.top<innerHeight)
-        document.dispatchEvent(new CustomEvent("pm:build",{detail:{i,big}}));
-    },duration*.2);
     const ease="cubic-bezier(.33,.08,.22,1)";
+    function cue(phase){
+      const rect=el.getBoundingClientRect();
+      if(stopped||document.hidden||!rect.width||rect.bottom<=0||rect.top>=innerHeight)return;
+      const x=(rect.left+rect.width*.5)/innerWidth;
+      document.dispatchEvent(new CustomEvent("pm:build",{detail:{i,big,phase,x}}));
+    }
+    cue("approach");
+    setTimeout(()=>cue("lock"),duration*.2);
+    if(big)setTimeout(()=>cue("done"),duration*.85);
     const top=Math.max(y,-area.top+8);
     const move=(px,py,opacity)=>({transform:"translate("+px+"px,"+py+"px)",opacity});
     const fromX=i<count?vw/2-area.left:x+Math.min(r.width*.45,95);
