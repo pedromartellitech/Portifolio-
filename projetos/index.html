@@ -1555,58 +1555,49 @@ body.portfolio-viewer-open { overflow: hidden; }
 @media(max-width:720px){.pmr-root .pmr-intro{flex-direction:column;align-items:flex-start}}
 
 </style>
-<style id="pmos-swarm-essay-css">
+<style id="pm-project-styles">
 
 .project-interface{position:relative;isolation:isolate;}
-/* ================================================================
-   PM.OS • Reflexões autorais — tecnologia e sociedade
-   ================================================================ */
-.pmos-essay{
-    position:relative;isolation:isolate;overflow:hidden;
-    margin:42px 0 36px;padding:clamp(24px,4.4vw,54px);
-    border:1px solid rgba(121,183,200,.2);
-    background:linear-gradient(125deg,#0b1519 2%,#0b0d10 67%,#1c1312 100%);
-}
-.pmos-essay:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;
-    background:linear-gradient(90deg,#79b7c8,transparent 50%,#c66a4a);opacity:.75}
-.pmos-essay:after{content:"";position:absolute;top:-110px;right:-120px;width:440px;height:440px;
-    background:radial-gradient(circle,rgba(198,106,74,.085),transparent 70%);z-index:-1;pointer-events:none}
-.pmos-essay__top{display:flex;align-items:center;justify-content:space-between;gap:16px;
-    margin-bottom:24px;color:#94abb1;font:700 10px/1.5 Consolas,monospace;letter-spacing:.15em}
-.pmos-essay__top b{color:#e6b895;font-weight:700}
-.pmos-essay__body{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(25px,5vw,74px)}
-.pmos-essay__intro h2{max-width:600px;margin:0 0 21px;color:#f0f3f3;
-    font:600 clamp(28px,3.2vw,47px)/1.06 Georgia,'Times New Roman',serif;letter-spacing:-.045em}
-.pmos-essay__intro h2 span{color:#e9ad78}
-.pmos-essay__intro>p{color:#92b1ba;font:400 12px/1.8 Arial,sans-serif;margin:0 0 22px;max-width:380px}
-.pmos-essay__emphasis{margin-top:28px;border-left:2px solid #c66a4a;padding:9px 0 9px 19px;
-    color:#e5c3a3;font:italic 19px/1.45 Georgia,serif;max-width:400px}
-.pmos-essay__text{border-left:1px solid rgba(121,183,200,.16);padding-left:clamp(20px,3vw,40px)}
-.pmos-essay__text>p,.pmos-essay__expanded p{color:#c6d1d3;font:400 13px/1.83 Arial,Helvetica,sans-serif;margin:0 0 15px}
-.pmos-essay__more{border-top:1px solid rgba(255,255,255,.1);margin-top:18px;padding-top:18px}
-.pmos-essay__more>summary{display:inline-flex;align-items:center;gap:10px;cursor:pointer;
-    list-style:none;color:#edbb92;font:700 11px/1.35 Consolas,monospace;letter-spacing:.12em;
-    border:1px solid rgba(233,173,120,.3);background:rgba(233,173,120,.06);padding:11px 14px}
-.pmos-essay__more>summary:hover,.pmos-essay__more>summary:focus-visible{background:rgba(233,173,120,.13)}
-.pmos-essay__more>summary::-webkit-details-marker{display:none}
-.pmos-essay__more>summary:after{content:"+";font-size:14px;margin-left:8px}
-.pmos-essay__more[open]>summary:after{content:"−"}
-.pmos-essay__expanded{padding:19px 0 0}
-.pmos-essay__expanded p:last-child{font-weight:700;color:#f2e7d9}
-.pmos-essay__end{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
-    margin-top:24px;padding-top:17px;border-top:1px solid rgba(255,255,255,.085);
-    color:#8c9da2;font:700 9px/1.6 Consolas,monospace;letter-spacing:.16em}
-@media(max-width:860px){.pmos-essay__body{grid-template-columns:1fr;gap:30px}
- .pmos-essay__text{border-left:0;border-top:1px solid rgba(121,183,200,.16);padding:24px 0 0}}
-@media(max-width:620px){.pmos-essay__top{align-items:flex-start;flex-direction:column}
- .pmos-essay__emphasis{font-size:17px}}
-
 </style>
-<link rel="stylesheet" href="./entrada-swarm.css?v=cosmos2" />
+<link rel="stylesheet" href="./entrada-swarm.css?v=cosmos3" />
 <style id="pm-entry-critical">.pm-entry{position:fixed;inset:0;z-index:14000;background:#071116;animation:pm-entry-safety 0s linear 6s forwards}@keyframes pm-entry-safety{to{visibility:hidden;pointer-events:none}}@media(prefers-reduced-motion:reduce){.pm-entry{display:none!important}}</style>
-</head>
+<style>
+#pm-fx{box-sizing:border-box;color:#efaa89;background:#c66a4a14;width:39px;height:39px;flex:none;border:1px solid #c66a4a77;border-radius:8px;cursor:pointer;padding:0;vertical-align:middle}
+#pm-fx svg{vertical-align:middle}
+#pm-fx[aria-pressed=false]{color:#bbb;background:transparent;border-color:#ffffff38}
+#pm-fx[aria-pressed=true] .mute,#pm-fx[aria-pressed=false] .waves{display:none}
+#pm-fx:hover,#pm-fx:focus-visible,.pm-cv:focus-visible{outline:2px solid #f4b192;outline-offset:3px}
+.language-switcher{gap:9px}
+@media(min-width:1101px) and (max-width:1350px){header nav ul{gap:14px}header nav ul li a{font-size:13px}}
+@media(max-width:365px){header nav .logo{font-size:15px}.language-switcher{gap:5px}}
+.lab-actions{display:flex;justify-self:end;align-items:center;gap:16px}
+@media(max-width:720px){.lab-header{grid-template-columns:auto 1fr;gap:8px}.lab-actions{gap:10px}}
+.pm-cv{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:15px 18px;background:#e28c68;color:#180f0c;font:700 15px/1.3 Arial,sans-serif;text-decoration:none;border-radius:6px;transition:background .2s}
+.pm-cv:hover{background:#f7ab87}
+.pm-cv small{border-left:1px solid #37170955;padding-left:12px;font-size:11px;letter-spacing:.09em}
+</style><script defer src="../efeitos-ui.js"></script><style>
+.pm-log{margin:26px 0 0;border:1px solid #79b7c840;background:linear-gradient(110deg,#79b7c80b,transparent);color:#e9e9e9}
+.pm-log summary{display:flex;align-items:center;gap:11px;padding:18px;cursor:pointer;list-style:none;font:600 15px/1.3 Arial,sans-serif}
+.pm-log summary::-webkit-details-marker{display:none}
+.pm-log summary:after{content:"+";margin-left:auto;color:#91d7e6;font:22px/1 monospace}
+.pm-log[open] summary:after{content:"−"}
+.pm-log summary:hover,.pm-log summary:focus-visible{background:#79b7c815;color:#a9dfed}
+.pm-log summary svg{color:#91c7d5;flex:none}
+.pm-log ol{padding:0 20px 19px 26px;list-style:none;margin:0}
+.pm-log li{position:relative;border-left:1px solid #79b7c861;padding:4px 0 23px 19px}
+.pm-log li:last-child{padding-bottom:3px}
+.pm-log li:before{content:"";position:absolute;left:-4px;top:8px;width:7px;height:7px;border-radius:50%;background:#79b7c8}
+.pm-log li:first-child:before{background:#eea57e;box-shadow:0 0 10px #eea57e66}
+.pm-log small{display:block;color:#97c7d3;font:700 10px/1.6 monospace;letter-spacing:.08em;text-transform:uppercase}
+.pm-log li:first-child small{color:#efb18e}
+.pm-log h3{font:600 17px/1.35 Arial,sans-serif;letter-spacing:0;margin:6px 0}
+.pm-log p{font:400 14px/1.6 Arial,sans-serif;color:#c0c6c9;margin:0}
+</style></head>
 
 <body>
+<script>
+if(location.hash==="#reflexao-ia-trabalho"||location.hash==="#pmos-essay-more")location.replace("../index.html#reflexao-ia-trabalho");
+</script>
 <div class="pm-entry" id="pm-entry" aria-hidden="true">
   <div class="pm-entry__backdrop" aria-hidden="true"></div>
   <div class="pm-entry__grid" id="pm-entry-grid" aria-hidden="true"></div>
@@ -1630,10 +1621,10 @@ body.portfolio-viewer-open { overflow: hidden; }
                 <span>SISTEMA ATIVO</span>
             </div>
 
-            <a class="lab-return" href="../index.html#projetos">
+            <div class="lab-actions"><button type="button" id="pm-fx" hidden aria-label="Silenciar efeitos"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M16 9q3 3 0 6M19 6q6 6 0 12"/><path class="mute" d="m16 10 5 5m0-5-5 5"/></svg></button><a class="lab-return" href="../index.html#projetos">
                 <span>←</span>
                 VOLTAR AO PORTFÓLIO
-            </a>
+            </a></div>
         </header>
 
         <main class="navigator">
@@ -1847,6 +1838,10 @@ body.portfolio-viewer-open { overflow: hidden; }
                             </div>
                         </div>
 
+                        <details class="pm-log" id="pm-log">
+                          <summary><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1 7M12 7v5l3 2"/></svg>Atualizações do projeto</summary>
+                          <ol></ol>
+                        </details>
                         <div class="focus-actions">
                             <button class="focus-primary" id="explore-project" type="button">
                                 <span>EXPLORAR NO LAB</span>
@@ -1895,32 +1890,7 @@ body.portfolio-viewer-open { overflow: hidden; }
 </div>
 </section>
 
-            <section class="pmos-essay" id="reflexao-ia-trabalho" aria-labelledby="pmos-essay-title">
-                <div class="pmos-essay__top"><span>PM.OS / REFLEXÕES AUTORAIS / TECNOLOGIA &amp; SOCIEDADE</span><b>UM OLHAR ALÉM DO CÓDIGO</b></div>
-                <div class="pmos-essay__body">
-                    <div class="pmos-essay__intro">
-                        <h2 id="pmos-essay-title">Inteligência artificial: <span>a quem serve a revolução?</span></h2>
-                        <p>Uma reflexão sobre o impacto da inovação no mundo do trabalho e a responsabilidade social de quem desenvolve tecnologia.</p>
-                        <div class="pmos-essay__emphasis">“A tecnologia deve servir à sociedade, e não tornar as pessoas descartáveis em nome da produtividade.”</div>
-                    </div>
-                    <div class="pmos-essay__text">
-                        <p>A inteligência artificial está revolucionando as empresas. Mas a quem essa revolução realmente beneficia?</p>
-                        <p>Enquanto organizações celebram a automação, a redução de custos e o aumento da produtividade, pouco se discute sobre as consequências dessas transformações para os trabalhadores.</p>
-                        <details class="pmos-essay__more" id="pmos-essay-more">
-                            <summary>LER REFLEXÃO COMPLETA</summary>
-                            <div class="pmos-essay__expanded">
-                                <p>Se a tecnologia permite produzir mais em menos tempo, por que esse avanço não se traduz necessariamente em melhores condições de trabalho, redução de jornadas e maior qualidade de vida?</p>
-                                <p>O problema não está necessariamente na inteligência artificial, mas nos interesses que orientam sua implementação.</p>
-                                <p>Precisamos questionar um modelo de inovação que mede seu sucesso exclusivamente pela eficiência operacional e pela rentabilidade, deixando em segundo plano o desenvolvimento humano.</p>
-                                <p>Como profissional de tecnologia, acredito que nossa responsabilidade não termina na construção de sistemas. Ela também envolve questionar as estruturas que esses sistemas sustentam.</p>
-                                <p>A tecnologia deve servir à sociedade, e não tornar as pessoas descartáveis em nome da produtividade.</p>
-                                <p>Afinal, estamos construindo um futuro melhor ou apenas tornando mais eficiente um modelo que já precisa ser questionado?</p>
-                            </div>
-                        </details>
-                    </div>
-                </div>
-                <div class="pmos-essay__end"><span>PEDRO MARTELLI / REFLEXÃO AUTORAL</span><span>INOVAÇÃO RESPONSÁVEL · PESSOAS EM PRIMEIRO LUGAR</span></div>
-            </section>
+
 
         <section class="lab-forward" aria-label="Próximos projetos">
  <span class="lab-forward__label">PRÓXIMAS EXPLORAÇÕES / EM PLANEJAMENTO</span>
@@ -2352,6 +2322,38 @@ body.portfolio-viewer-open { overflow: hidden; }
        é chamada por um clique no projeto.
     ========================================================= */
 
+    // Novas versões entram no início da lista do respectivo projeto.
+    const projectHistory = {
+      "finance-os":[
+        ["2.0 · Apresentação atual","Demonstração no Streamlit","A simulação que ficava no Lab deu lugar a uma captura da tela inicial. Agora você abre o sistema em uma nova aba e testa os relatórios com dados fictícios."],
+        ["Apresentação anterior","Simulação no próprio laboratório","A prévia interativa permitia conhecer parte da interface financeira sem sair do portfólio."]
+      ],
+      deployflow:[
+        ["0.7.2-alpha.6 · Em homologação","Novo painel de implantação","O painel agora reúne quatro indicadores, prazos, responsáveis, projetos que exigem atenção e distribuição de tarefas por pessoa. A nova paleta combina grafite e coral."],
+        ["Versão anterior","Personalização preservada","As opções de tema, tamanho de fonte, densidade e colunas já estavam disponíveis. A revisão visual mantém as escolhas individuais e as regras de acesso."]
+      ],
+      portfolio:[
+        ["Atual · 26 dez 2026","Som, currículo e histórico","Cada etapa da montagem ganhou um efeito sonoro. A seção Sobre oferece o currículo em PDF e a reflexão sobre IA passou para Artigos. Agora cada projeto tem seu histórico."],
+        ["Revisão anterior","Montagem por rolagem","Os cursores passaram a construir apenas as áreas visíveis. Ao subir a página, os blocos prontos permanecem no lugar."],
+        ["Primeira abertura automática","Entrada no laboratório","A explosão iniciava uma sequência com tempo fixo. Até os blocos fora da tela apareciam antes de o visitante chegar a eles."]
+      ],
+      delphi:[
+        ["Registro inicial","Aplicação desktop em Delphi","Projeto em fase inicial de desenvolvimento. Esta é a primeira etapa documentada no laboratório."]
+      ]
+    };
+    function showHistory(id, title){
+      const log=document.getElementById("pm-log");
+      log.querySelector("summary").setAttribute("aria-label","Atualizações do projeto "+title);
+      log.querySelector("ol").replaceChildren(...projectHistory[id].map(entry=>{
+        const li=document.createElement("li");
+        ["small","h3","p"].forEach((tag,i)=>{
+          const item=document.createElement(tag);
+          item.textContent=entry[i];
+          li.append(item);
+        });
+        return li;
+      }));
+    }
     function selectProject(projectId) {
 
         const project = projects[projectId];
@@ -2362,6 +2364,7 @@ body.portfolio-viewer-open { overflow: hidden; }
 
 
         selectedProject = projectId;
+        showHistory(projectId,project.title);
         const financeInfo = document.getElementById("pm-finance-info");
         if (financeInfo) financeInfo.hidden = projectId !== "finance-os";
 
@@ -3372,6 +3375,6 @@ body.portfolio-viewer-open { overflow: hidden; }
 })();
 
 </script>
-<script src="./entrada-swarm.js?v=cosmos2" defer></script>
+<script src="./entrada-swarm.js?v=cosmos3" defer></script>
 </body>
 </html>
