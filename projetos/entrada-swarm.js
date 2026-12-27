@@ -1,162 +1,201 @@
-/* PM.OS — Swarm de reconstrução REAL: os elementos do site são revelados quando os cursores chegam. */
+// PM.OS • Cada bloco sai da fila definitivamente ao começar a montagem.
 (() => {
   "use strict";
   const root=document.getElementById("pm-entry");
   const shell=document.getElementById("lab-shell");
-  if(!root||!shell)return;
-  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(reduced){root.remove();return}
-  const layer=document.getElementById("pm-entry-agents");
-  const burst=document.getElementById("pm-entry-burst");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  if(!root)return;
+  if(!shell || reduced.matches || !root.animate || !window.IntersectionObserver ||
+     getComputedStyle(root).visibility==="hidden"){root.remove();return}
 
-  if(!layer||!burst||!root.animate||getComputedStyle(root).visibility==="hidden"){root.remove();return}
-  let finished=false;
-  const timers=[];
-  const after=(fn,ms)=>{const t=setTimeout(fn,ms);timers.push(t);return t};
-  const selectors=[
-    ".lab-header > *",
-    ".navigator-kicker", ".navigator-head h1", ".navigator-meta > *",
-    ".central__heading",
-    ".central__toolbar > .central__tool",
-    ".central__telemetria > span",
-    ".central__shortcuts", ".project-filters", ".project-list-footer",
-    ".project-list > .project-row",
-    ".project-focus > *", ".pmr-intro",
-    "#modo-recrutador",
-    "#raio-x",
-    ".mapa-lab",
-    ".pmos-essay",
-    ".lab-forward",
-    ".lab-footer"
-  ];
-  const pieces=[...new Set(selectors.flatMap(selector=>[...shell.querySelectorAll(selector)]))]
-    .filter(el=>el.getClientRects().length&&getComputedStyle(el).display!=="none");
-  // A geometria permanece no lugar, mas nenhum bloco é visível até ser montado.
-  const motion=[];
-  function finish(){
-    if(finished)return;
-    finished=true;
-    timers.forEach(clearTimeout);
+  const colors=["#91d7e6","#e8aa7a","#a6e6ca","#b7a6ed","#f1b9ae","#d8ebf3"];
+  const vw=innerWidth,vh=innerHeight;
+  const count=vw<650?3:6;
+  const burst=root.querySelector(".pm-entry__burst");
+  const layer=root.querySelector(".pm-entry__agents");
+  const pieces=shell.querySelectorAll(`
+    .lab-header > *, .navigator-kicker, .navigator-head h1 > span, .navigator-meta > *,
+    .central__heading, .central__tool, .central__telemetria > span, .central__shortcuts,
+    .project-filters, .project-list > .project-row, .project-list-footer,
+    .project-focus > :not(.focus-copy), .focus-copy > *,
+    .pmr-intro > *, .pmr-section-top, .pmr-role-bar, .pmr-recruit-grid > *,
+    .pmr-steps, .pmr-arch-grid > *, .mapa-lab__intro, .mapa-lab__grid > *,
+    .pmos-essay__top, .pmos-essay__body > *, .pmos-essay__end,
+    .lab-forward > *, .lab-footer > *
+  `);
+  const frames=".central,.project-interface,.navigator-meta,.pmr-section,.mapa-lab,.pmos-essay,.lab-forward,.lab-footer";
+  const pending="pmos-build-pending";
+  const queue=new Set(),active=new Set();
+  let observer,timer,started=false,stopped=false,serial=0;
+  function stop(){
+    stopped=true;
+    clearTimeout(timer);
+    observer?.disconnect();
+    queue.clear();
+    for(const anim of active)anim.cancel();
+    for(const el of pieces)el.classList.remove(pending);
     shell.querySelectorAll(".pmos-frame-hidden").forEach(el=>el.classList.remove("pmos-frame-hidden"));
-    motion.forEach(a=>a.cancel());
-    pieces.forEach(el=>el.classList.remove("pmos-build-pending"));
     document.body.classList.remove("pmos-rebuilding");
     root.remove();
+    layer?.remove();
+    events.abort();
   }
-  after(finish,5400);
-  addEventListener("pagehide",finish,{once:true});
-  document.addEventListener("visibilitychange",()=>{if(document.hidden)finish()},{once:true});
-  const interrupt=e=>{
-    if(e.type!=="keydown"||["Escape","Tab","PageDown","ArrowDown"," "].includes(e.key))finish();
-  };
-  for(const event of ["pointerdown","wheel","keydown","resize"])
-    window.addEventListener(event,interrupt,{passive:true,once:true});
-  document.body.classList.add("pmos-rebuilding");
-  pieces.forEach(el=>el.classList.add("pmos-build-pending"));
-  const colors=["#91d7e6","#e8aa7a","#a6e6ca","#b7a6ed","#f1b9ae","#d8ebf3"];
-  const agents=[];
-  const count=innerWidth<650?3:6;
-  const vw=Math.max(320,document.documentElement.clientWidth);
-  const vh=Math.max(360,document.documentElement.clientHeight);
-  for(let i=0;i<count;i++){
+  const events=new AbortController();
+  const options={signal:events.signal};
+  reduced.addEventListener("change",stop,options);
+  window.addEventListener("beforeprint",stop,options);
+  window.addEventListener("keydown",e=>{
+    if(e.key==="Escape"||e.key==="Tab"||((e.ctrlKey||e.metaKey)&&e.key==="f"))stop();
+  },options);
+  function play(el,keys,config){
+    const anim=el.animate(keys,config);
+    active.add(anim);
+    anim.oncancel=anim.onfinish=()=>active.delete(anim);
+    return anim;
+  }
+  function build(el,r){
+    queue.delete(el);
+    observer.unobserve(el);
+    el.closest(frames)?.classList.remove("pmos-frame-hidden");
+    el.classList.remove(pending);
+    const area=shell.getBoundingClientRect();
+    const i=serial++,color=colors[i%count];
+    const box=document.createElement("div");
+    box.className="pm-entry__trace";
+    const x=r.left-area.left,y=r.top-area.top;
+    Object.assign(box.style,{left:x+"px",top:y+"px",width:r.width+"px",height:r.height+"px",borderColor:color});
     const a=document.createElement("div");
     a.className="pm-entry__agent";
-    a.style.setProperty("--agent-color",colors[i]);
+    a.style.setProperty("--agent-color",color);
     a.innerHTML='<svg aria-hidden="true" viewBox="0 0 28 34" fill="none"><path d="M2 1v27l7.3-7.4 5.6 12 5.6-2.8-5.7-11.1h10.4L2 1Z" fill="currentColor" stroke="#071015" stroke-width="1.8"/></svg>';
-    layer.appendChild(a);
-    agents.push({el:a,x:vw*.5,y:vh*.5});
+    layer.append(box,a);
+    const big=el.matches("h1 span")||r.height>160;
+    const duration=big?1470:1120;
+    const ease="cubic-bezier(.33,.08,.22,1)";
+    const top=Math.max(y,-area.top+8);
+    const move=(px,py,opacity)=>({transform:"translate("+px+"px,"+py+"px)",opacity});
+    const fromX=i<count?vw/2-area.left:x+Math.min(r.width*.45,95);
+    const fromY=i<count?vh/2-area.top:top+62;
+    play(a,[move(fromX,fromY,0),{...move(x,top,1),offset:.2,easing:ease},
+      {...move(x+r.width-12,top+Math.min(r.height*.48,54),1),offset:.85},
+      move(x+r.width,top+12,0)],{duration});
+    play(el,[{opacity:0,clipPath:"inset(0 100% 0 0)",filter:"brightness(1.8)"},
+      {opacity:1,clipPath:"inset(0 0 0 0)",filter:"brightness(1)"}],
+      {delay:duration*.2,duration:duration*.65,easing:ease,fill:"backwards"});
+    box.style.animationDuration=duration+"ms";
+    setTimeout(()=>{box.remove();a.remove()},duration+50);
   }
-  // Partículas com velocidades e profundidades diferentes, em uma única superfície.
-  const canvas=document.createElement("canvas");
-  burst.append(canvas);
-  const ctx=canvas.getContext("2d");
-  if(ctx){
-    const scale=Math.min(devicePixelRatio||1,1.5);
-    canvas.width=vw*scale; canvas.height=vh*scale;
-    ctx.scale(scale,scale);
-    ctx.translate(vw/2,vh/2);
-    const radius=Math.hypot(vw,vh)/2;
-    const stars=Array.from({length:count*115},(_,i)=>{
-      const angle=Math.random()*Math.PI*2;
-      return {x:Math.cos(angle),y:Math.sin(angle),speed:.14+Math.random()**2*1.65,
-        size:.4+Math.random()*1.6,color:i%6===0?"#ffb785":i%3?"#95ddff":"#fff"};
+  function pump(){
+    timer=null;
+    if(!started||stopped)return;
+    try{
+      const items=[];
+      for(const el of queue){
+        const r=el.getBoundingClientRect();
+        if(r.width&&r.height&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth)
+          items.push({el,r});
+        else queue.delete(el);
+      }
+      if(!items.length)return;
+      items.sort((a,b)=>a.r.top-b.r.top||a.r.left-b.r.left);
+      const {el,r}=items[0];
+      build(el,r);
+      timer=setTimeout(pump,el.matches("h1 span")?550:245);
+    }catch(error){stop();console.warn(error)}
+  }
+  try{
+    // A camada de desenho rola com o conteúdo, sem cobrir os controles.
+    shell.append(layer);
+    observer=new IntersectionObserver(entries=>{
+      for(const e of entries){
+        if(e.isIntersecting&&e.intersectionRatio>=.001&&e.target.classList.contains(pending))queue.add(e.target);
+        else queue.delete(e.target);
+      }
+      if(!timer&&started)pump();
+    },{threshold:[0,.001]});
+    document.body.classList.add("pmos-rebuilding");
+    for(const el of pieces){
+      el.classList.add(pending);
+      el.closest(frames)?.classList.add("pmos-frame-hidden");
+      observer.observe(el);
+    }
+    setTimeout(()=>{
+      if(stopped)return;
+      root.classList.add("pm-entry--building");
+      started=true;
+      pump();
+    },1280);
+    setTimeout(()=>root.remove(),2450);
+    supernova();
+  }catch(error){stop();console.warn(error)}
+
+  function supernova(){
+    const canvas=document.createElement("canvas");
+    burst.append(canvas);
+    const c=canvas.getContext("2d");
+    if(!c)return;
+    const scale=Math.min(devicePixelRatio,1.5);
+    canvas.width=vw*scale;canvas.height=vh*scale;
+    c.scale(scale,scale);c.translate(vw/2,vh/2);
+    const R=Math.hypot(vw,vh)*.5, tau=Math.PI*2,rand=Math.random;
+    const stars=Array.from({length:count*165},(_,i)=>{
+      const angle=rand()*tau;
+      return {x:Math.cos(angle),y:Math.sin(angle),speed:.08+rand()**2*1.55,
+        size:.3+rand()*1.4,color:i%5===0?"#ffb175":i%3?"#96dfff":"#fff"};
     });
-    const glow=ctx.createRadialGradient(0,0,0,0,0,240);
-    ["#fff","#c7f8ff","#51beff99","#7647ba36","#03090c00"].forEach((c,i)=>glow.addColorStop([0,.06,.22,.55,1][i],c));
+    // Nuvens de gás e poeira em uma textura pré-calculada.
+    const gas=document.createElement("canvas");
+    gas.width=gas.height=1024;
+    const g=gas.getContext("2d");
+    g.translate(512,512);
+    g.globalCompositeOperation="lighter";
+    for(let i=0;i<2200;i++){
+      const a=rand()*tau;
+      const wave=.75+.12*Math.sin(5*a)+.07*Math.sin(13*a)+.04*Math.sin(37*a);
+      const r=410*(wave+(rand()-.6)*.32)*(.25+.75*rand()**.36);
+      const x=Math.cos(a)*r,y=Math.sin(a)*r;
+      const size=4+rand()**3*72;
+      const grad=g.createRadialGradient(x,y,0,x,y,size);
+      grad.addColorStop(0,Math.cos(3*a+r*.012)>0?"#7756ea12":i%3?"#149ef51c":"#ff81361a");
+      grad.addColorStop(1,"transparent");
+      g.fillStyle=grad;g.fillRect(x-size,y-size,2*size,2*size);
+    }
+    const glow=c.createRadialGradient(0,0,0,0,0,240);
+    ["#fff","#fff8e6","#fba371bb","#4297fd55","#03090c00"].forEach((color,i)=>glow.addColorStop([0,.055,.15,.46,1][i],color));
     const start=performance.now();
     function draw(now){
-      if(finished)return;
-      const t=Math.max(0,(now-start)/1580);
-      if(t>=1){canvas.remove();return}
-      ctx.clearRect(-vw/2,-vh/2,vw,vh);
-      ctx.globalCompositeOperation="lighter";
-      const d=1-Math.pow(1-t,3);
-      const fade=(1-t)**1.6;
-      ctx.globalAlpha=fade;
-      ctx.save();
-      const k=.24+d*2;
-      ctx.scale(k,k);ctx.fillStyle=glow;ctx.fillRect(-240,-240,480,480);
-      ctx.scale(3,.045);ctx.fillRect(-240,-240,480,480);ctx.restore();
-      for(const r of [1,.76]){
-        ctx.beginPath();ctx.arc(0,0,Math.max(1,d*radius*r),0,2*Math.PI);
-        ctx.strokeStyle="#89daff88";ctx.lineWidth=1.6;ctx.stroke();
+      if(stopped)return;
+      const t=Math.max(0,(now-start)/2350);
+      if(t>=1)return;
+      c.clearRect(-vw/2,-vh/2,vw,vh);
+      c.globalCompositeOperation="lighter";
+      const d=1-(1-t)**3,fade=(1-t)**1.6;
+      const size=R*(.05+d*1.45);
+      c.globalAlpha=Math.min(.94,fade*1.9);
+      c.drawImage(gas,-size,-size,size*2,size*2);
+      c.save();
+      c.rotate(-.21);
+      for(let i=0;i<3;i++){
+        const radius=Math.max(1,R*(1-(1-t)**(2+i))*.95);
+        c.beginPath();c.ellipse(0,0,radius,radius*(i===2?.21:1),0,0,tau);
+        c.strokeStyle=i===2?"#ffc59a":"#a0deff88";c.lineWidth=i===2?2:1;
+        c.shadowBlur=14;c.shadowColor=c.strokeStyle;c.stroke();
       }
+      c.restore();
       for(const star of stars){
-        const pos=d*radius*star.speed;
-        const tail=pos*(1-.18*fade)-1;
-        ctx.globalAlpha=Math.min(1,fade*2.5)*star.size/2;
-        ctx.strokeStyle=star.color;ctx.lineWidth=star.size;
-        ctx.beginPath();ctx.moveTo(star.x*tail,star.y*tail);ctx.lineTo(star.x*pos,star.y*pos);ctx.stroke();
+        const pos=d*R*star.speed;
+        const tail=pos*(1-.2*fade)-1;
+        c.globalAlpha=Math.min(1,fade*2.8)*star.size*.56;
+        c.strokeStyle=star.color;c.lineWidth=star.size;
+        c.beginPath();c.moveTo(star.x*tail,star.y*tail);c.lineTo(star.x*pos,star.y*pos);c.stroke();
       }
+      c.save();
+      const k=.19+Math.sin(Math.PI*Math.sqrt(t))*1.25;
+      c.globalAlpha=Math.min(1,fade*2);
+      c.scale(k,k);c.fillStyle=glow;c.fillRect(-240,-240,480,480);
+      c.scale(3,.038);c.fillRect(-240,-240,480,480);c.restore();
       requestAnimationFrame(draw);
     }
     requestAnimationFrame(draw);
   }
-  function trace(rect,i){
-    const line=document.createElement("div");
-    line.className="pm-entry__trace";
-    line.style.borderColor=colors[i%count];
-    line.style.left=Math.max(0,rect.left)+"px";
-    line.style.top=Math.max(0,rect.top)+"px";
-    line.style.width=Math.max(24,Math.min(rect.width,vw-rect.left))+"px";
-    line.style.height=Math.max(14,Math.min(rect.height,vh-rect.top))+"px";
-    root.appendChild(line);
-    after(()=>line.remove(),650);
-  }
-  const visible=[],below=[];
-  for(const el of pieces){
-    const r=el.getBoundingClientRect();
-    (r.bottom>0&&r.top<vh&&r.right>0&&r.left<vw?visible:below).push(el);
-  }
-  visible.sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top);
-  const frames=[...shell.querySelectorAll(".central,.project-interface,.navigator-meta")];
-  frames.forEach(frame=>{
-    if(pieces.some(el=>frame.contains(el)))frame.classList.add("pmos-frame-hidden");
-  });
-  function reveal(el){
-    el.closest(".pmos-frame-hidden")?.classList.remove("pmos-frame-hidden");
-    el.classList.remove("pmos-build-pending");
-    motion.push(el.animate([
-      {opacity:0,clipPath:"inset(0 100% 0 0)",filter:"brightness(2)"},
-      {opacity:1,clipPath:"inset(0 0 0 0)",filter:"brightness(1)"}
-    ],{duration:630,easing:"cubic-bezier(.25,.6,.3,1)"}));
-  }
-  after(()=>root.classList.add("pm-entry--building"),740);
-  visible.forEach((el,i)=>after(()=>{
-    const r=el.getBoundingClientRect(), agent=agents[i%count];
-    const x=Math.max(0,Math.min(vw-26,r.left+5)),y=Math.max(0,Math.min(vh-30,r.top+8));
-    const end=Math.min(vw-26,x+r.width*.78);
-    const move=(x,y,opacity)=>({transform:"translate("+x+"px,"+y+"px)",opacity});
-    const duration=Math.min(760,2400*count/visible.length);
-    motion.push(agent.el.animate([
-      move(agent.x,agent.y,i<count?0:.65),
-      {...move(x,y,1),offset:.48},
-      move(end,y+6,.65)
-    ],{duration,fill:"forwards",easing:"linear"}));
-    agent.x=end;agent.y=y+6;
-    after(()=>{trace(r,i);reveal(el)},duration*.48);
-  },800+i*2400/Math.max(1,visible.length-1)));
-  below.forEach((el,i)=>after(()=>reveal(el),3160+i*390/Math.max(1,below.length)));
-  after(()=>root.classList.add("pm-entry--done"),4120);
-  after(finish,4400);
 })();
