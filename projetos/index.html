@@ -1592,7 +1592,7 @@ body.portfolio-viewer-open { overflow: hidden; }
 .pm-log li:first-child small{color:#efb18e}
 .pm-log h3{font:600 17px/1.35 Arial,sans-serif;letter-spacing:0;margin:6px 0}
 .pm-log p{font:400 14px/1.6 Arial,sans-serif;color:#c0c6c9;margin:0}
-</style><script>window.pmVisuals=["https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js", "https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js"]</script><script defer src="../visuais.js"></script><style>#stamp:not([hidden]){position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:5;background:radial-gradient(ellipse,#15303cdb,#070f16f5),repeating-linear-gradient(90deg,#75d6e6 0 1px,transparent 1px 24px);padding:18px;gap:14px}
+</style><script>window.pmVisuals=["https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js", "https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js"]</script><script defer src="../visuais.js?v=rede4"></script><style>#stamp:not([hidden]){position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:5;background:radial-gradient(ellipse,#15303cdb,#070f16f5),repeating-linear-gradient(90deg,#75d6e6 0 1px,transparent 1px 24px);padding:18px;gap:14px}
 #stamp strong{font:700 clamp(21px,3vw,40px)/1 Arial;letter-spacing:-.04em;color:#e7f5fb}
 #stamp small,.flow-note{font:600 11px/1.55 monospace;color:#efb78b;letter-spacing:.06em}
 #diagram .pmr-node{min-width:0;padding:10px 4px;overflow-wrap:anywhere}
@@ -3102,6 +3102,9 @@ if(location.hash==="#reflexao-ia-trabalho"||location.hash==="#pmos-essay-more")l
             initPointerTelemetry();
 
             document.addEventListener("pm:visuals",initVantaNet,{once:true});
+            window.addEventListener("pageshow",e=>{
+                if(e.persisted && !vantaNetEffect && !document.querySelector("#lab-vanta-net canvas"))initVantaNet();
+            });
 
 
             /*
