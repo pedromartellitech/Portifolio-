@@ -20,7 +20,7 @@
    if(!host||host.querySelector('canvas'))return;
    const c=document.createElement('canvas'),ctx=c.getContext('2d');
    if(!ctx)return;
-   c.setAttribute('aria-hidden','true');
+   c.dataset.pmLite='';c.setAttribute('aria-hidden','true');
    c.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.64';
    host.prepend(c);
    let visible=true,frame,last=0;
@@ -50,13 +50,28 @@
    restart();
  }
  if(!reduce.matches){
+   // Sem aceleração gráfica, mantenha movimento leve por Canvas 2D.
+   let gpu=false;
+   try{
+     const probe=document.createElement('canvas').getContext('webgl');
+     gpu=!!probe;
+     probe?.getExtension('WEBGL_lose_context')?.loseContext();
+   }catch{}
+   const hosts=()=>document.querySelectorAll('#inicio,#project-lab-particles,#contato-vanta,#lab-vanta-net');
+   const ensure=()=>hosts().forEach(fallback);
+   document.addEventListener('webglcontextlost',event=>{
+      for(const host of hosts())if(host.contains(event.target)){
+        event.target.remove();fallback(host);break;
+      }
+   },true);
+   window.addEventListener('pageshow',e=>{if(e.persisted)ensure()});
    const load=url=>new Promise(resolve=>{
      const js=document.createElement('script');
      js.src=url;js.async=false;js.onload=js.onerror=resolve;document.head.append(js);
    });
-   Promise.race([Promise.all(window.pmVisuals.map(load)),new Promise(done=>setTimeout(done,2900))]).then(()=>{
+   Promise.race([Promise.all((window.pmVisuals||[]).filter(url=>gpu||url.includes('tsparticles')).map(load)),new Promise(done=>setTimeout(done,2900))]).then(()=>{
      document.dispatchEvent(new Event('pm:visuals'));
-     setTimeout(()=>document.querySelectorAll('#inicio,#project-lab-particles,.contato-vanta,#lab-vanta-net').forEach(fallback),300);
+     setTimeout(ensure,300);
    });
  }
 })();
