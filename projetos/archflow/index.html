@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arch Flow — Editor de arquitetura</title><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css"></head>
+<body>
+<div class="app">
+<header class="topbar"><div class="brand"><div class="brandmark">A<span>◈</span></div><div>ARCH <b>FLOW</b><small>ENGENHARIA DE SOFTWARE</small></div></div><div class="crumb"><span id="currentWorkspace">Project Lab</span><span class="sep">/</span><strong id="projectCrumb">Projetos</strong></div><div class="top-actions"><span id="saveStatus" class="status"><i></i> Navegador</span><button id="saveBtn" class="primary hidden">Salvar projeto <span class="key">Ctrl S</span></button><button id="themeBtn" class="icon-button" title="Alternar tema">☼</button></div></header>
+<aside class="nav"><div class="nav-label">ÁREA DE TRABALHO</div><button class="nav-item active" data-view="projects" aria-label="Projetos"><span>▦</span> Projetos</button><button class="nav-item" data-view="studio" aria-label="Editor de arquitetura"><span>⌘</span> Editor de arquitetura</button><button class="nav-item" data-view="requirements" aria-label="Requisitos e decisões"><span>☷</span> Requisitos e decisões</button><button class="nav-item" data-view="review" aria-label="Análise estrutural"><span>◉</span> Análise estrutural</button><button class="nav-item" data-view="simulation" aria-label="Simulação e custos"><span>⌁</span> Simulação e custos</button><button class="nav-item" data-view="versions" aria-label="Histórico de versões"><span>↶</span> Histórico de versões</button><div class="nav-label spaced">REFERÊNCIA</div><button class="nav-item" data-view="patterns" aria-label="Padrões arquiteturais"><span>◇</span> Padrões arquiteturais</button><div class="nav-footer"><div class="live-dot"></div><div><strong>Demonstração pública</strong><small>Cópias no navegador</small></div></div></aside>
+<main id="main"></main>
+</div>
+<div id="modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"><div class="modal"><div class="modal-head"><h2 id="modalTitle"></h2><button id="closeModal" class="icon-button" aria-label="Fechar">×</button></div><div id="modalBody"></div></div></div>
+<div id="toast" role="status"></div><input id="importFile" type="file" accept=".json,application/json" hidden>
+<script type="module" src="./app.js"></script>
+</body></html>

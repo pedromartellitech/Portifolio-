@@ -1701,7 +1701,14 @@ a:active,button:active,summary:active{filter:brightness(1.28)}
 }
 @media(prefers-reduced-motion:reduce){#pm-menu:before,#pm-menu:after{transition:none}}
 
-</style></head>
+</style><style id="archflow-embed-css">
+#raio-x .archflow-embed{overflow:hidden;border:1px solid #41616d;min-width:0;background:#0a1118;position:relative;border-radius:5px}
+#raio-x .archflow-embed iframe{display:block;width:100%;height:760px;min-height:560px;border:0;background:#0a1118}
+#raio-x .archflow-note{margin:14px 0 0;color:#b3c6ce;font-size:12px;line-height:1.6}
+#raio-x .pmr-section-top .flow-action{flex-shrink:0;white-space:normal}
+@media(max-width:740px){#raio-x .pmr-section-top{flex-direction:column;align-items:flex-start;gap:12px}#raio-x .archflow-embed iframe{height:820px}#raio-x .pmr-role{font-size:12px;padding:9px 12px}}
+</style>
+</head>
 
 <body>
 <script>
@@ -1786,7 +1793,7 @@ if(location.hash==="#reflexao-ia-trabalho"||location.hash==="#pmos-essay-more")l
                     <span><small>PROJETOS VISTOS</small><strong id="metr-projetos">01 / 07</strong></span>
                     <span><small>SITUAÇÃO</small><strong id="metr-status">ONLINE</strong></span>
                 </div>
-            <div class="central__shortcuts" aria-label="Atalhos para apresentação profissional"><span>ACESSO RÁPIDO</span><a href="#modo-recrutador">MODO RECRUTADOR ↗</a><a href="#raio-x">RAIO-X DA ARQUITETURA ↗</a></div>
+            <div class="central__shortcuts" aria-label="Atalhos para apresentação profissional"><span>ACESSO RÁPIDO</span><a href="#modo-recrutador">MODO RECRUTADOR ↗</a><a href="#raio-x">ARCH FLOW / ARQUITETURA ↗</a></div>
             </section>
 
             <section class="project-interface">
@@ -1830,7 +1837,7 @@ if(location.hash==="#reflexao-ia-trabalho"||location.hash==="#pmos-essay-more")l
                             <span class="project-row__arrow" aria-hidden="true">↗</span>
                         </button>
 <button class="project-row" type="button" data-project="data-hub" data-category="system" aria-pressed="false"><span class="project-row__index">05</span><span class="project-row__main"><strong>DATA INTELLIGENCE HUB</strong><small>DADOS / BI · EM DESENVOLVIMENTO</small></span><span class="project-row__stack">SQL · ETL · INDICADORES</span><span class="project-row__year">2026</span><span class="project-row__arrow" aria-hidden="true">↗</span></button>
-<button class="project-row" type="button" data-project="archflow" data-category="system" aria-pressed="false"><span class="project-row__index">06</span><span class="project-row__main"><strong>ARCHFLOW</strong><small>ARQUITETURA DE SOFTWARE · EM DESENVOLVIMENTO</small></span><span class="project-row__stack">COMPONENTES · DEPENDÊNCIAS</span><span class="project-row__year">2026</span><span class="project-row__arrow" aria-hidden="true">↗</span></button>
+<button class="project-row" type="button" data-project="archflow" data-category="system" aria-pressed="false"><span class="project-row__index">06</span><span class="project-row__main"><strong>ARCH FLOW</strong><small>ARQUITETURA DE SOFTWARE · EM DESENVOLVIMENTO</small></span><span class="project-row__stack">COMPONENTES · DEPENDÊNCIAS</span><span class="project-row__year">2026</span><span class="project-row__arrow" aria-hidden="true">↗</span></button>
 <button class="project-row" type="button" data-project="quantum" data-category="system" aria-pressed="false"><span class="project-row__index">07</span><span class="project-row__main"><strong>QUANTUM LAB</strong><small>COMPUTAÇÃO QUÂNTICA · EM DESENVOLVIMENTO</small></span><span class="project-row__stack">QUBITS · PORTAS · MEDIÇÃO</span><span class="project-row__year">2026</span><span class="project-row__arrow" aria-hidden="true">↗</span></button>
 </div><div class="project-list-footer">
                         <span>ACERVO / 07 PROJETOS</span>
@@ -1963,14 +1970,15 @@ if(location.hash==="#reflexao-ia-trabalho"||location.hash==="#pmos-essay-more")l
                     </div>
                 </article>
             </section>
-            <div class="pmr-root" id="modulos-profissionais"><div class="pmr-intro"><div><div class="pmr-eyebrow">PM.OS / ENGENHARIA E APRESENTAÇÃO PROFISSIONAL</div><h2>Explore <span>minhas soluções.</span></h2><p>Dois módulos complementares: uma rota rápida para recrutadores e uma leitura técnica dos sistemas. Selecione um foco e navegue pelas evidências.</p></div><div class="pmr-shortcuts"><a href="#modo-recrutador">MODO RECRUTADOR ↓</a><a href="#raio-x">RAIO-X TÉCNICO ↓</a></div></div><section class="pmr-section" id="modo-recrutador"><div class="pmr-section-top"><div><div class="pmr-eyebrow">PM.OS / CENTRAL DE APRESENTAÇÃO</div><h2>Modo <span>Recrutador.</span></h2><p>Apresentação por área profissional, com projetos, evidências e experiências reais.</p></div><div class="pmr-number">MÓDULO / 01</div></div>
+            <div class="pmr-root" id="modulos-profissionais"><div class="pmr-intro"><div><div class="pmr-eyebrow">PM.OS / ENGENHARIA E APRESENTAÇÃO PROFISSIONAL</div><h2>Explore <span>minhas soluções.</span></h2><p>Uma rota rápida para recrutadores e o Arch Flow, editor de arquitetura de software do acervo.</p></div><div class="pmr-shortcuts"><a href="#modo-recrutador">MODO RECRUTADOR ↓</a><a href="#raio-x">ARCH FLOW ↓</a></div></div><section class="pmr-section" id="modo-recrutador"><div class="pmr-section-top"><div><div class="pmr-eyebrow">PM.OS / CENTRAL DE APRESENTAÇÃO</div><h2>Modo <span>Recrutador.</span></h2><p>Apresentação por área profissional, com projetos, evidências e experiências reais.</p></div><div class="pmr-number">MÓDULO / 01</div></div>
 <div aria-label="Escolher área profissional" class="pmr-role-bar" role="group"><button aria-pressed="true" class="pmr-role" data-role="dev" type="button">Desenvolvimento</button><button aria-pressed="false" class="pmr-role" data-role="dados" type="button">Dados</button><button aria-pressed="false" class="pmr-role" data-role="arq" type="button">Arquitetura</button><button aria-pressed="false" class="pmr-role" data-role="gestao" type="button">Gestão</button></div>
 <div class="pmr-recruit-grid"><article aria-live="polite" class="pmr-recruit-main"><div class="pmr-micro" id="recruit-lbl">TRAJETÓRIA / DESENVOLVIMENTO</div><h3 id="recruit-title">Soluções digitais do conceito à entrega.</h3><p id="recruit-desc">Formação em Análise e Desenvolvimento de Sistemas, projetos web interativos e aplicações em Python. Experiência profissional com sistemas e processos, com direcionamento de carreira para engenharia de software.</p><div class="pmr-pills" id="recruit-tags"><span class="pmr-pill">HTML · CSS · JAVASCRIPT</span><span class="pmr-pill">PYTHON</span><span class="pmr-pill">INTERFACES</span></div></article><aside class="pmr-recruit-side"><div class="pmr-micro" style="color:#dfa989">PROJETO EM EVIDÊNCIA</div><h3 id="recruit-project">Portfólio interativo</h3><p id="recruit-project-desc">Aplicação web publicada com Project Lab, animações, navegação entre projetos e identidade visual própria.</p><div class="pmr-side-stack" id="recruit-stack">HTML5 / CSS3 / JAVASCRIPT</div><div class="pmr-side-buttons"><a class="pmr-action pmr-primary" href="https://pedromartellitech.github.io/Portifolio-/" id="recruit-project-link" rel="noopener noreferrer" target="_blank">Abrir projeto ↗</a><a class="pmr-action" href="https://github.com/pedromartellitech" rel="noopener noreferrer" target="_blank">GitHub ↗</a></div></aside></div>
 <div aria-label="Pontos da apresentação" class="pmr-steps" role="group"><button aria-current="step" class="pmr-step" data-step="0">01 · Perfil</button><button class="pmr-step" data-step="1">02 · Evidências</button><button class="pmr-step" data-step="2">03 · Decisões</button><button class="pmr-step" data-step="3">04 · Contato</button><span class="pmr-steps-info">ROTEIRO GUIADO / 4 ETAPAS</span></div>
-</section><section class="pmr-section" id="raio-x"><div class="pmr-section-top"><div><div class="pmr-eyebrow">PM.OS / ENGENHARIA DE SOLUÇÕES</div><h2>Raio-X da <span>Arquitetura.</span></h2><p>Selecione um projeto e siga a transformação dos dados, camada por camada.</p></div><div class="pmr-number">MÓDULO / 02</div></div>
+</section><section class="pmr-section" id="raio-x"><div class="pmr-section-top"><div><div class="pmr-eyebrow">ARCH FLOW / ENGENHARIA DE SOFTWARE</div><h2>Raio-X da <span>Arquitetura.</span></h2><p>Explore a arquitetura dos projetos dentro do próprio Arch Flow. Escolha um sistema ou abra a central de projetos no editor.</p></div><a class="flow-action" id="archflow-fullscreen" href="./archflow/" target="_blank" rel="noopener noreferrer">Abrir em tela cheia ↗</a></div>
 <div aria-label="Selecionar arquitetura do projeto" class="pmr-role-bar" role="group"><button type="button" class="pmr-role" data-arch="finance-os">Finance OS</button><button type="button" class="pmr-role" data-arch="deployflow">DeployFlow</button><button type="button" class="pmr-role" data-arch="portfolio">Portfólio</button><button type="button" class="pmr-role" data-arch="delphi">Delphi</button><button type="button" class="pmr-role" data-arch="data-hub">Data Intelligence Hub</button><button type="button" class="pmr-role" data-arch="archflow">ArchFlow</button><button type="button" class="pmr-role" data-arch="quantum">Quantum Lab</button></div>
-<div class="pmr-arch-grid"><div class="pmr-arch-board"><div class="pmr-board-top"><span>FLUXO ESTRUTURAL / <strong id="arch-title" style="color:#eaf5f7">FINANCE OS</strong></span><span>CAMADAS <b>04 / 04</b></span></div><div class="pmr-diagram" id="diagram"><button aria-pressed="true" class="pmr-node" data-node="0"><span class="pmr-ico">▣</span><strong>INTERFACE</strong><small>Streamlit</small></button><button aria-pressed="false" class="pmr-node" data-node="1"><span class="pmr-ico">⌘</span><strong>LÓGICA</strong><small>Python</small></button><button aria-pressed="false" class="pmr-node" data-node="2"><span class="pmr-ico">▦</span><strong>DADOS</strong><small>SQLite / Pandas</small></button><button aria-pressed="false" class="pmr-node" data-node="3"><span class="pmr-ico">↗</span><strong>PUBLICAÇÃO</strong><small>Streamlit Cloud</small></button></div><div class="pmr-board-foot"><span class="flow-note" id="arch-stage"></span><button class="flow-action" id="next-layer">Próxima camada →</button></div></div>
-<aside aria-live="polite" class="pmr-arch-info"><div class="pmr-micro">CAMADA SELECIONADA / <span id="arch-num">01</span></div><h3 id="arch-layer">Interface de aplicação</h3><p id="arch-body">O Streamlit organiza a experiência visual do Finance OS, incluindo painéis, movimentações e relatórios.</p><div class="flow-note">ENTRADA<b id="arch-in"></b>SAÍDA<b id="arch-out"></b></div><a class="flow-action" id="arch-project" href="./">Ver ficha do projeto ↗</a></aside></div>
+<div class="archflow-embed"><iframe id="archflow-frame" title="Arch Flow — editor de arquitetura de software" src="./archflow/" loading="lazy" allow="fullscreen"></iframe></div>
+<p class="archflow-note">Demonstração web da Beta 0.1.0 · Modelos documentais ou propostos. Editar, validar e salvar afeta apenas a cópia no navegador; não modifica os sistemas originais.</p>
+<noscript><p>Ative o JavaScript para explorar o editor.</p></noscript>
 </section></div>
             <section aria-labelledby="mapa-titulo" class="mapa-lab" id="mapa-conhecimento">
 <div class="mapa-lab__intro">
@@ -2087,7 +2095,7 @@ if(location.hash==="#reflexao-ia-trabalho"||location.hash==="#pmos-essay-more")l
     ========================================================= */
 
     const projects = {
-"data-hub": {"number": "05", "title": "DATA INTELLIGENCE HUB", "type": "DADOS / BI", "status": "EM DESENVOLVIMENTO", "description": "Organizar fontes de dados e acompanhar a qualidade de cada carga antes de calcular indicadores. O primeiro recorte é um painel com consultas SQL documentadas.", "role": "CONCEPÇÃO + DESENVOLVIMENTO", "stack": "SQL · ETL · INDICADORES", "area": "DADOS / BI", "preview": "DATA INTELLIGENCE HUB", "previewClass": "preview-screen--portfolio", "accent": "#79B7C8", "url": null}, "archflow": {"number": "06", "title": "ARCHFLOW", "type": "ARQUITETURA DE SOFTWARE", "status": "EM DESENVOLVIMENTO", "description": "Desenhar os componentes de uma aplicação e mostrar quais módulos seriam afetados por uma mudança. A primeira etapa trata do modelo de dependências.", "role": "CONCEPÇÃO + DESENVOLVIMENTO", "stack": "COMPONENTES · DEPENDÊNCIAS", "area": "ARQUITETURA DE SOFTWARE", "preview": "ARCHFLOW", "previewClass": "preview-screen--portfolio", "accent": "#79B7C8", "url": null}, "quantum": {"number": "07", "title": "QUANTUM LAB", "type": "COMPUTAÇÃO QUÂNTICA", "status": "EM DESENVOLVIMENTO", "description": "Simulador educativo para montar circuitos simples e comparar a distribuição dos resultados de medição. O escopo inicial inclui um qubit e portas básicas.", "role": "CONCEPÇÃO + DESENVOLVIMENTO", "stack": "QUBITS · PORTAS · MEDIÇÃO", "area": "COMPUTAÇÃO QUÂNTICA", "preview": "QUANTUM LAB", "previewClass": "preview-screen--portfolio", "accent": "#79B7C8", "url": null},
+"data-hub": {"number": "05", "title": "DATA INTELLIGENCE HUB", "type": "DADOS / BI", "status": "EM DESENVOLVIMENTO", "description": "Organizar fontes de dados e acompanhar a qualidade de cada carga antes de calcular indicadores. O primeiro recorte é um painel com consultas SQL documentadas.", "role": "CONCEPÇÃO + DESENVOLVIMENTO", "stack": "SQL · ETL · INDICADORES", "area": "DADOS / BI", "preview": "DATA INTELLIGENCE HUB", "previewClass": "preview-screen--portfolio", "accent": "#79B7C8", "url": null}, "archflow": {"number": "06", "title": "ARCHFLOW", "type": "ARQUITETURA DE SOFTWARE", "status": "EM DESENVOLVIMENTO", "description": "Plataforma de arquitetura de software com editor visual, catálogo de componentes e conexões, requisitos, decisões, análise estrutural e versões. A demonstração web reúne os sete projetos do Lab, incluindo o próprio Arch Flow.", "role": "CONCEPÇÃO + DESENVOLVIMENTO", "stack": "COMPONENTES · DEPENDÊNCIAS", "area": "ARQUITETURA DE SOFTWARE", "preview": "ARCH FLOW", "previewClass": "preview-screen--portfolio", "accent": "#79B7C8", "url": null}, "quantum": {"number": "07", "title": "QUANTUM LAB", "type": "COMPUTAÇÃO QUÂNTICA", "status": "EM DESENVOLVIMENTO", "description": "Simulador educativo para montar circuitos simples e comparar a distribuição dos resultados de medição. O escopo inicial inclui um qubit e portas básicas.", "role": "CONCEPÇÃO + DESENVOLVIMENTO", "stack": "QUBITS · PORTAS · MEDIÇÃO", "area": "COMPUTAÇÃO QUÂNTICA", "preview": "QUANTUM LAB", "previewClass": "preview-screen--portfolio", "accent": "#79B7C8", "url": null},
 
         "finance-os": {
             number: "01",
@@ -2432,7 +2440,7 @@ if(location.hash==="#reflexao-ia-trabalho"||location.hash==="#pmos-essay-more")l
 
     // Novas versões entram no início da lista do respectivo projeto.
     const projectHistory = {
-"data-hub": [["Escopo inicial · Em desenvolvimento", "Modelagem dos indicadores", "Definir quais perguntas o painel deve responder e como validar a origem de cada indicador."]], "archflow": [["Escopo inicial · Em desenvolvimento", "Desenho de componentes", "Representar serviços e conexões e registrar a justificativa de cada decisão."]], "quantum": [["Escopo inicial · Em desenvolvimento", "Circuito de um qubit", "Comparar os estados de entrada, a aplicação de uma porta e as probabilidades de saída."]],
+"data-hub": [["Escopo inicial · Em desenvolvimento", "Modelagem dos indicadores", "Definir quais perguntas o painel deve responder e como validar a origem de cada indicador."]], "archflow": [["28 dez 2026 · Demonstração web", "Arch Flow integrado ao Raio-X", "O editor visual da beta agora reúne os sete projetos do Lab: modelos, requisitos, decisões, análise estrutural e versões locais."], ["Escopo inicial · Em desenvolvimento", "Desenho de componentes", "Representar serviços e conexões e registrar a justificativa de cada decisão."]], "quantum": [["Escopo inicial · Em desenvolvimento", "Circuito de um qubit", "Comparar os estados de entrada, a aplicação de uma porta e as probabilidades de saída."]],
       "finance-os":[
         ["Acesso público","Apresentação sem login","A abertura agora leva à captura de tela e à descrição das camadas. O código continua disponível no GitHub."],
         ["2.0 · Apresentação anterior","Demonstração no Streamlit","A simulação que ficava no Lab deu lugar a uma captura da tela inicial. Naquela versão, era possível abrir o sistema em uma nova aba e testar os relatórios com dados fictícios."],
@@ -2444,6 +2452,7 @@ if(location.hash==="#reflexao-ia-trabalho"||location.hash==="#pmos-essay-more")l
         ["Versão anterior","Personalização preservada","As opções de tema, tamanho de fonte, densidade e colunas já estavam disponíveis. A revisão visual mantém as escolhas individuais e as regras de acesso."]
       ],
       portfolio:[
+        ["28 dez 2026","Currículo e Arch Flow","O currículo foi atualizado na seção Sobre. O Raio-X foi substituído pela demonstração funcional do editor de arquitetura com os sete projetos do acervo."],
         ["Atual","Singularidade","Ao entrar no Lab, o disco de luz se contrai e volta a crescer antes da explosão. Os cliques e a montagem por rolagem agora são silenciosos."],
         ["Revisão anterior","Som e navegação no celular","A abertura agora tem um impacto contínuo. O menu compacto libera espaço na tela e o cabeçalho do Lab mantém o acesso à lista de projetos."],
         ["Revisão anterior","Laboratório ampliado","Artigos ganhou seis páginas de leitura. A montagem agora tem sons de aproximação e encaixe. O acervo passou de quatro para sete projetos. O Raio-X detalha cada fluxo e o mapa conecta competências aos projetos."],
@@ -2627,7 +2636,7 @@ if(location.hash==="#reflexao-ia-trabalho"||location.hash==="#pmos-essay-more")l
 
 
                 exploreButton.disabled = false; if(projectId==="deployflow") label.textContent="TESTAR DEPLOYFLOW";
-                if (!project.url && label) label.textContent = "VER ARQUITETURA";
+                if (!project.url && label) label.textContent = projectId === "archflow" ? "ABRIR ARCH FLOW" : "VER NO ARCH FLOW";
             }
 
 
@@ -3486,7 +3495,7 @@ if(location.hash==="#reflexao-ia-trabalho"||location.hash==="#pmos-essay-more")l
   const roles = {
     dev: {label:"TRAJETÓRIA / DESENVOLVIMENTO",title:"Soluções digitais do conceito à entrega.",desc:"Formação em Análise e Desenvolvimento de Sistemas, projetos web interativos e aplicações em Python. Experiência profissional com sistemas e processos, com direcionamento de carreira para engenharia de software.",tags:["HTML · CSS · JAVASCRIPT","PYTHON","INTERFACES"],project:"Portfólio interativo",pdesc:"Aplicação web publicada com Project Lab, animações, navegação entre projetos e identidade visual própria.",stack:"HTML5 / CSS3 / JAVASCRIPT",url:"https://pedromartellitech.github.io/Portifolio-/"},
     dados:{label:"TRAJETÓRIA / DADOS",title:"Dados para construir decisões melhores.",desc:"Interesse aplicado em dashboards, organização de informações e indicadores. O Finance OS demonstra trabalho com regras financeiras e visualização de dados em Python.",tags:["PYTHON","PANDAS","INDICADORES"],project:"Finance OS 2.0",pdesc:"Apresentação do sistema de gestão financeira com indicadores, tela inicial e código público.",stack:"PYTHON / STREAMLIT / SQLITE / PANDAS",url:"./finance-os.html"},
-    arq:{label:"TRAJETÓRIA / ARQUITETURA",title:"Organizar sistemas para evoluir soluções.",desc:"Área em aprofundamento: integração, modularidade, responsabilidades entre camadas e escolhas de arquitetura. Os projetos apresentados permitem discutir estrutura e evolução técnica, sem exagerar o nível de experiência.",tags:["INTEGRAÇÕES","MODELAGEM","BOAS PRÁTICAS"],project:"Finance OS 2.0",pdesc:"Projeto com aplicação Streamlit, módulos Python, persistência SQLite e visualização de dados. Uma boa base para mostrar decisões de organização e implantação.",stack:"PYTHON / STREAMLIT / SQLITE",url:"./finance-os.html"},
+    arq:{label:"TRAJETÓRIA / ARQUITETURA",title:"Organizar sistemas para evoluir soluções.",desc:"Área em aprofundamento: integração, modularidade, responsabilidades entre camadas e escolhas de arquitetura. Os projetos apresentados permitem discutir estrutura e evolução técnica, sem exagerar o nível de experiência.",tags:["INTEGRAÇÕES","MODELAGEM","BOAS PRÁTICAS"],project:"Arch Flow",pdesc:"Editor de arquitetura que reúne os modelos dos projetos do Lab, permite navegar pelos componentes, documentar decisões e analisar o modelo.",stack:"JAVASCRIPT / AOS-ADL / FASTAPI (BETA LOCAL)",url:"./archflow/"},
     gestao:{label:"TRAJETÓRIA / GESTÃO",title:"Planejamento técnico conectado à operação.",desc:"Experiência profissional em implantação de sistemas, organização de processos e relacionamento entre tecnologia e operação. O DeployFlow representa a evolução dessa vivência para uma solução de gestão.",tags:["PROCESSOS","IMPLANTAÇÃO","GESTÃO DE TI"],project:"DeployFlow",pdesc:"Projeto de acompanhamento e documentação de implantações, ainda em desenvolvimento. É apresentado como trabalho em evolução, não como produto concluído.",stack:"GESTÃO DE PROJETOS / EM DESENVOLVIMENTO",url:"./deployflow.html"}
   };
   const steps = [
@@ -3495,75 +3504,25 @@ if(location.hash==="#reflexao-ia-trabalho"||location.hash==="#pmos-essay-more")l
     ["Decisões de engenharia", "Problemas resolvidos, estrutura técnica e escolhas que mostram raciocínio de desenvolvimento."],
     ["Acesso imediato", "Currículo, GitHub, LinkedIn e projetos relevantes, sem obrigar a percorrer todo o site."]
   ];
-  let role="dev", step=0, arch="finance-os", node=0;
+  let role="dev", step=0;
   function setRole(next){role=next;document.querySelectorAll('[data-role]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.role===role)));renderRecruit();}
   function setStep(i){step=i;document.querySelectorAll('[data-step]').forEach(x=>{if(+x.dataset.step===step)x.setAttribute('aria-current','step');else x.removeAttribute('aria-current')});renderRecruit();}
   function renderRecruit(){const r=roles[role];$('recruit-lbl').textContent=steps[step][0].toUpperCase()+" / "+r.label.split('/')[1].trim();$('recruit-title').textContent=step===0?r.title:steps[step][0];$('recruit-desc').textContent=step===0?r.desc:steps[step][1]+" "+r.desc;$('recruit-project').textContent=r.project;$('recruit-project-desc').textContent=r.pdesc;$('recruit-stack').textContent=r.stack;$('recruit-tags').replaceChildren(...r.tags.map(t=>{const x=document.createElement('span');x.className='pmr-pill';x.textContent=t;return x}));const link=$('recruit-project-link');link.classList.toggle('disabled',!r.url);link.removeAttribute('aria-disabled');if(r.url){link.href=r.url;link.textContent='Abrir projeto ↗'}else{link.removeAttribute('href');link.textContent='Em desenvolvimento';link.setAttribute('aria-disabled','true')}}
-  // Cada camada documenta a passagem dos dados para a camada seguinte.
-  const diagrams={
-    "finance-os":["Finance OS","Aplicação · apresentação pública",
-      ["Captura","Streamlit","O formulário recebe valor, data e categoria. Separar entrada de receita e despesa evita ambiguidade no saldo.","Lançamento","Campos financeiros"],
-      ["Regras","Python","O processamento organiza os valores por período. Compromissos futuros precisam ficar separados das movimentações realizadas.","Campos financeiros","Movimentação classificada"],
-      ["Registros","SQLite","O histórico local permite consultar lançamentos por período sem depender do gráfico exibido.","Movimentação classificada","Histórico de transações"],
-      ["Análise","Pandas","O agrupamento por categoria alimenta os indicadores. Os totais podem ser conferidos com os registros que os compõem.","Histórico de transações","Saldo e relatórios"]],
-    deployflow:["DeployFlow","Sistema em homologação · a prévia usa dados locais",
-      ["Painel","JavaScript","O gestor filtra a carteira por situação e abre o projeto que requer atenção.","Filtro da carteira","Consulta de projetos"],
-      ["API","Python","Na aplicação, o servidor valida o escopo de acesso e pagina a pesquisa. A prévia responde com uma base fictícia no navegador.","Consulta de projetos","Projetos autorizados"],
-      ["Operação","Projetos e tarefas","A equipe registra o responsável, o prazo e a situação de cada entrega. Uma tarefa em atraso pode ser identificada sem abrir todos os quadros.","Projetos autorizados","Situação das tarefas"],
-      ["Histórico","SQLite","A edição local registra a evolução dos projetos e permite acompanhar alterações. A demonstração é independente dessa base.","Situação das tarefas","Histórico e indicadores"]],
-    portfolio:["Portfólio","Publicado · GitHub Pages",
-      ["Entrega","GitHub Pages","O visitante recebe arquivos estáticos. Os caminhos relativos preservam a navegação dentro do diretório do projeto.","URL","HTML, estilos e scripts"],
-      ["Interface","HTML + CSS","O conteúdo se adapta à largura disponível. A estrutura e os links podem aparecer antes dos efeitos gráficos.","Documentos","Seções responsivas"],
-      ["Interação","JavaScript","O observador de visibilidade inicia cada bloco uma vez. A preferência por menos movimento mantém todo o conteúdo acessível.","Rolagem ou toque","Bloco montado"],
-      ["Abertura","Canvas 2D","A luz converge para o centro antes da expansão. A montagem começa ao chegar ao Lab, sem repetir a explosão.","Entrar no Lab","Explorar projetos"]],
-    delphi:["Projeto Delphi","Em desenvolvimento · desenho proposto",
-      ["Tela","Delphi","Organizar campos e ações em um formulário de desktop.","Ação do usuário","Campos preenchidos"],
-      ["Validação","Regras","Indicar os campos ausentes antes de executar uma operação.","Campos preenchidos","Entrada válida"],
-      ["Serviço","Aplicação","Separar o processamento do evento de clique para facilitar os testes.","Entrada válida","Resultado"],
-      ["Resposta","Interface","Exibir a confirmação ou uma mensagem de correção na própria tela.","Resultado","Retorno ao usuário"]],
-    "data-hub":["Data Intelligence Hub","Em desenvolvimento · desenho proposto",
-      ["Origem","Extração","Identificar as fontes, o período de referência e a periodicidade de atualização.","Bases de origem","Lote identificado"],
-      ["Qualidade","ETL","Padronizar datas e separar registros duplicados ou incompletos antes dos cálculos.","Lote identificado","Dados tratados"],
-      ["Consulta","SQL","Documentar os filtros, as agregações e a definição de cada indicador.","Dados tratados","Métricas por período"],
-      ["Painel","BI","Apresentar as variações e permitir conferir o período e os filtros utilizados.","Métricas por período","Indicadores contextualizados"]],
-    archflow:["ArchFlow","Em desenvolvimento · desenho proposto",
-      ["Catálogo","Componentes","Descrever serviços, interfaces e responsabilidade de cada módulo.","Descrição do sistema","Catálogo técnico"],
-      ["Grafo","Dependências","Representar cada componente como um nó e cada dependência como uma ligação orientada.","Catálogo técnico","Grafo do sistema"],
-      ["Impacto","Análise","Percorrer as dependências para localizar consumidores afetados por uma mudança.","Componente alterado","Módulos relacionados"],
-      ["Decisão","Registro","Documentar a alternativa escolhida, a justificativa e as consequências previstas.","Análise de impacto","Decisão de arquitetura"]],
-    quantum:["Quantum Lab","Em desenvolvimento · modelo educativo proposto",
-      ["Preparo","Qubit","Definir o estado inicial de um qubit virtual para realizar um experimento reproduzível.","Estado inicial","Qubit preparado"],
-      ["Circuito","Portas","Organizar portas simples como X e Hadamard em uma sequência editável.","Qubit preparado","Circuito"],
-      ["Simulação","Probabilidades","Calcular a distribuição esperada para os resultados zero e um.","Circuito","Probabilidades"],
-      ["Medição","Histograma","Comparar uma amostra de medições com a distribuição esperada e observar a variação.","Probabilidades","Frequências observadas"]]
-  };
-  function renderArch(){
-    const [title,stage,...layers]=diagrams[arch];
-    $('arch-title').textContent=title;
-    document.querySelectorAll('[data-arch]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.arch===arch)));
-    document.querySelectorAll('.pmr-node').forEach((e,i)=>{
-      const a=layers[i];
-      e.querySelector('.pmr-ico').textContent='0'+(i+1);
-      e.querySelector('strong').textContent=a[0];
-      e.querySelector('small').textContent=a[1];
-      e.setAttribute('aria-pressed',String(i===node));
-    });
-    const [name,tool,detail,input,output]=layers[node];
-    $('arch-num').textContent='0'+(node+1)+' / 04';
-    $('arch-layer').textContent=name+' · '+tool;
-    $('arch-body').textContent=detail;
-    $('arch-in').textContent=input;
-    $('arch-out').textContent=output;
-    $('arch-stage').textContent=stage;
-    $('next-layer').textContent=node===3?'Voltar ao início ↺':'Próxima camada →';
-    $('arch-project').href='./?projeto='+arch;
-  }
-  $('next-layer').onclick=()=>{node=(node+1)%4;renderArch()};
+  const frame=$("archflow-frame"), full=$("archflow-fullscreen");
+  const tabs=[...document.querySelectorAll("[data-arch]")];
+  let requested=null,ready=false;
+  function markArch(id){tabs.forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.arch===id)));full.href="./archflow/"+(id?"?projeto="+encodeURIComponent(id):"");}
+  function openArch(id){requested=id;markArch(id);if(ready)frame.contentWindow.postMessage({type:"archflow-open",id},location.origin);}
+  // Não recarregar o iframe: alterações pendentes são tratadas pelo editor.
+  window.addEventListener("message",e=>{
+    if(e.source!==frame.contentWindow||e.origin!==location.origin)return;
+    if(e.data?.type==="archflow-ready"){ready=true;if(requested)openArch(requested);}
+    if(e.data?.type==="archflow-selected"&&tabs.some(t=>t.dataset.arch===e.data.id)){requested=e.data.id;markArch(requested);}
+  });
+  tabs.forEach(b=>b.addEventListener("click",()=>openArch(b.dataset.arch)));
   document.querySelectorAll('[data-role]').forEach(b=>b.addEventListener('click',()=>setRole(b.dataset.role)));
   document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>setStep(Number(b.dataset.step))));
-  document.querySelectorAll('[data-arch]').forEach(b=>b.addEventListener('click',()=>{arch=b.dataset.arch;node=0;renderArch()}));
-  document.querySelectorAll('[data-node]').forEach(b=>b.addEventListener('click',()=>{node=Number(b.dataset.node);renderArch()}));
-  renderRecruit();renderArch();
+  markArch(null);renderRecruit();
 })();
 
 </script>
