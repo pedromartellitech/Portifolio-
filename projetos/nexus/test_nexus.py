@@ -54,3 +54,21 @@ class Integracao(unittest.TestCase):
             finally:
                 with conectar() as db:
                     db.execute("DELETE FROM nexus_cenarios WHERE id=%s", (item["id"],))
+
+
+class Previsao(unittest.TestCase):
+    def test_corte_e_teste_separado(self):
+        from analise import treinar
+        treino = [(1, 5)] * 100 + [(10, 100)] * 100
+        m = treinar(treino + [(1, 5)] * 100)
+        self.assertEqual((m['limite'], m['baixo'], m['alto']), (1, 5, 100))
+        self.assertEqual(m['erro'], 0)
+        outro = treinar(treino + [(1, 100)] * 100)
+        self.assertGreater(outro['erro'], outro['referencia'])
+        self.assertEqual(outro['baixo'], m['baixo'])
+
+    def test_sem_variacao(self):
+        from analise import treinar
+        m = treinar([(0, 0)] * 300)
+        self.assertIsNone(m['limite'])
+        self.assertEqual(m['erro'], m['referencia'])

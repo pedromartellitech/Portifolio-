@@ -13,7 +13,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from motor import Premissas, simular
 
-VERSAO = "0.2.0"
+VERSAO = "0.3.0"
 
 
 def conectar():
@@ -85,6 +85,6 @@ def abrir(identificador: UUID):
         item = db.execute("SELECT * FROM nexus_cenarios WHERE id=%s", (identificador,)).fetchone()
     if item is None:
         raise HTTPException(404, "Cenário não encontrado.")
-    if item["versao"] != VERSAO:
+    if item["versao"] not in ("0.2.0", VERSAO):
         raise HTTPException(409, "Este cenário requer outra versão do motor.")
     return {"cenario": item, "resultado": simular(Premissas(**item["premissas"]))}

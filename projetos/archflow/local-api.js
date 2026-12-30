@@ -13,9 +13,9 @@ function read(){
  if(entry){if(!x.projects.some(p=>p.id==="nexus"))x.projects.push(entry);x.nexusAdded=true;write(x)}
  }
  const original=x.projects.find(p=>p.id==="nexus");
- if(original?.revision===1 && original.description==="Simulação no navegador com dados sintéticos. Os componentes são funções locais do mesmo arquivo HTML."){
+ if((original?.revision===1||(original?.revision===2 && original.name==="NEXUS" && original.model?.elements?.length===7 && original.updated_at==="2026-12-30T00:00:00.000Z")) && ["NEXUS 0.2.0 · Dados sintéticos. No site, o histórico fica no navegador. A instalação Docker usa FastAPI e PostgreSQL ao salvar.","Simulação no navegador com dados sintéticos. Os componentes são funções locais do mesmo arquivo HTML."].includes(original.description)){
  const latest=seedProjects().find(p=>p.id==="nexus");
- if(latest && latest.description!==original.description){Object.assign(original,latest,{revision:2});write(x)}
+ if(latest && latest.description!==original.description){Object.assign(original,latest,{revision:original.revision+1});write(x)}
  }
  return x;
  }throw Error("Formato inválido")}}

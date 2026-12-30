@@ -1,4 +1,4 @@
-# NEXUS 0.2.0 · Pedro Martelli
+# NEXUS 0.3.0 · Pedro Martelli
 
 Simulador de filas para uma distribuidora fictícia. Compara duas operações sob a mesma demanda, por 22 dias úteis em 300 meses independentes. O custo inclui o reforço da equipe e as licenças. O saldo é uma simulação de margem mensal, sem projeção de economia real.
 
@@ -59,7 +59,17 @@ node teste.cjs
 node paridade.cjs
 ```
 
+## Diagnóstico e aprendizado de máquina
+
+O diagnóstico adiciona dez unidades de capacidade por dia a uma etapa de cada vez e mede as entregas adicionais, sem alterar os dias de parada. A maior fila pode estar em outra etapa. O comparador ordena apenas as alternativas elegíveis no orçamento e separa o objetivo de margem do objetivo de redução da fila. Os custos de referência são premissas de demonstração. O ranking executa no navegador.
+
+O campo modelo da resposta da API registra uma árvore de regressão de profundidade um. O treino usa a fila do dia 10 para estimar a fila do dia 22. O algoritmo escolhe o corte que minimiza a soma dos erros quadráticos com pelo menos 20 exemplos por folha. Os primeiros 200 meses formam o treino. Os últimos 100 servem para comparar o erro absoluto médio com a previsão constante da média do treino. Se a árvore não melhorar a referência, a interface usa a média. Como a comparação também seleciona o modelo, não há avaliação independente posterior da opção escolhida. A previsão não influencia o ranking. O controle do dia 10 é exploratório e não altera os registros salvos. Os modelos são treinados com dados fictícios e não foram validados em empresas.
+
+Para atualizar a versão local, mantenha o arquivo .env anterior na pasta com compose.yaml e use o mesmo volume. A API aceita registros da versão 0.2.0 e recalcula os indicadores com o novo diagnóstico preditivo. Não compartilhe credenciais.
+
 ## Histórico
+
+- 0.3.0 • Testes de capacidade, estratégias com orçamento e previsão explicável da fila.
 
 - 0.2.0 • API FastAPI, PostgreSQL, Docker Compose, iniciadores para Windows, histórico local e teste de paridade.
 - 0.1.0 • Motor em JavaScript, gráficos, cinco cenários e exportação CSV.

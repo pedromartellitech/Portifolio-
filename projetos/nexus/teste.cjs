@@ -16,3 +16,18 @@ for(const n of [40,100,180])for(const stop of [0,1,3]){
  if(n===100) console.log(stop,a.mean[1],b.mean[1]);
 }
 console.log('OK');
+const compare=Function(html.split('<script>')[1].split('</script>')[0]+';return comparePlans')();
+const base=[100,70,8,0,25,6500,0];
+const pick=(p,budget,goal)=>compare(p,model(p,p[6]),budget,goal).best;
+assert.equal(pick(base,0,'saldo').cost,0);
+assert.equal(pick(base,7000,'saldo').cost,6500);
+assert.equal(pick(base,10000,'saldo').cost,8500);
+const loss=[100,70,8,0,1,40000,0];
+assert.equal(pick(loss,40000,'saldo').cost,0);
+assert.ok(pick(loss,40000,'fila').gain<0);
+assert.equal(pick([40,70,8,0,25,6500,0],40000,'saldo').cost,0);
+console.log('Orçamento, perdas, prioridades e demanda baixa • OK');
+const capacity=Function(html.split('<script>')[1].split('</script>')[0]+';return capacityTest')();
+const impact=capacity(base,model(base,0));
+assert.ok(impact[2]>impact[0]&&impact[2]>impact[1]);
+console.log('Reforço isolado',impact);

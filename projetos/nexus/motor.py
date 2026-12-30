@@ -1,5 +1,6 @@
-"""NEXUS 0.2 — mesmas sequências e arredondamentos do simulador web."""
+"""NEXUS 0.3 — mesmas sequências e arredondamentos do simulador web."""
 from math import floor
+from analise import treinar
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -16,6 +17,7 @@ class Premissas(BaseModel):
 
 
 def simular(p: Premissas):
+    amostras = []
     seed = 42
     meses = 300
     pares, saldos = [], []
@@ -43,11 +45,14 @@ def simular(p: Premissas):
                 expedicao -= saida
                 entregas += saida
                 dias += int(expedicao > 0)
+                if k and dia == 9:
+                    fila10 = cadastro + conferencia + expedicao
                 diario[k][dia] += (cadastro + conferencia + expedicao) / meses
             par.append([cadastro, conferencia, expedicao, entregas,
                         cadastro + conferencia + expedicao,
                         entregas * p.margem - p.custo * k, dias, capacidade])
+        amostras.append((fila10, par[1][4]))
         pares.append(par)
         saldos.append(par[1][5] - par[0][5])
     medias = [[sum(r[k][j] for r in pares) / meses for j in range(8)] for k in (0, 1)]
-    return dict(mean=medias, daily=diario, runs=pares, gain=sorted(saldos))
+    return dict(mean=medias, daily=diario, runs=pares, gain=sorted(saldos), modelo=treinar(amostras))

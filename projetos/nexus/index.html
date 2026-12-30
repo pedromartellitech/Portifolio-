@@ -16,6 +16,9 @@
 #feedback{color:#bbdbe0;font-size:13px}
 #feedback:not(:empty){margin-top:10px}
 @media(max-width:690px){#history details{margin:0;width:100%}}
+ 
+.nxpair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.pick{background:#0a151d;border:1px solid #365965;padding:16px;border-radius:10px;margin:16px 0}.pick strong,.win{color:var(--ice)}.pick p{margin:7px 0;font-size:14px}.pick button{margin-top:8px}button:disabled{opacity:.64;cursor:default}#strategy td{min-width:75px}#strategy td:first-child{min-width:120px}#strategy select{margin-top:0}#strategy h2,.chart h2{margin-top:5px}
+@media(max-width:600px){.nxpair{grid-template-columns:1fr;gap:4px}.layout>div{min-width:0}}
 </style>
 <header><b class="logo"><svg width="34" height="32" viewBox="0 0 34 32" aria-hidden="true"><path d="M2 27V5h5l20 22h5V5" stroke="#ffab70" stroke-width="4" fill="none"/><path d="M3 27h6l4-5M21 10l4-5h6" stroke="#68d9e7" stroke-width="4" fill="none"/></svg>NEXUS</b><small>LABORATÓRIO DE ENGENHARIA &nbsp; / &nbsp; PEDRO MARTELLI</small><button id="csv">↓ Exportar CSV</button></header>
 <main><div class="tag">EXPERIMENTO 01 &nbsp; / &nbsp; DISTRIBUIDORA FICTÍCIA</div>
@@ -32,18 +35,36 @@
 <div aria-live="polite"><div class="stats" id="stats"></div>
 <section class="chart"><div class="row"><h2>Pedidos pendentes por dia</h2><div class="legend"><i class="prev"></i> Atual &nbsp; <i></i> Proposta</div></div>
 <svg id="plot" role="img" aria-label="Média de pedidos pendentes ao fim de cada dia útil"></svg>
-<div class="row"><h2>Fila final por etapa</h2><small>MÉDIA DE 300 MESES SIMULADOS</small></div><div id="flow" class="flow"></div><p id="note"></p></section>
+<div class="row"><h2>Fila final por etapa</h2><small>MÉDIA DE 300 MESES SIMULADOS</small></div><div id="flow" class="flow"></div><p id="note"></p><details open><summary>Onde testar mais capacidade?</summary><p id="impact"></p><div class="hint">Teste isolado de +10 pedidos por dia útil em cada etapa da proposta. A parada da expedição continua valendo. O cálculo mede entregas adicionais sem estimar custos.</div></details></section>
+<section class="chart" id="strategy">
+<div class="tag">DECISÃO • 300 MESES POR ALTERNATIVA</div>
+<h2>Qual estratégia vale a pena?</h2>
+<div class="nxpair"><div><label for="goal">Prioridade</label><select id="goal"><option value="saldo">Maior saldo médio</option><option value="fila">Menor fila final</option></select></div>
+<div><label for="budget">Teto mensal <output id="cap"></output></label><input id="budget" type="range" min="0" max="40000" step="500" value="10000"></div></div>
+<div class="pick"><strong id="winner"></strong><p id="reason"></p><button id="apply">Aplicar estratégia</button></div>
+<div style="overflow:auto"><table><thead><tr><th>Estratégia</th><th>Custo</th><th>Saldo</th><th>Fila</th><th>Perda¹</th></tr></thead><tbody id="plans"></tbody></table></div>
+<div class="hint">¹ Meses com saldo negativo em relação à operação atual. Fila e saldo são médias. Alternativas idênticas aparecem uma vez.</div>
+<details><summary>Critérios e custos das alternativas</summary><p>Todas recebem a mesma demanda, margem e parada. A operação atual tem 20% de retrabalho. A automação de referência usa 70% de automação e 8% de retrabalho por R$ 6.500. Com reforço, a expedição ganha 20 pedidos por dia e o custo total sobe para R$ 8.500. A proposta usa seus controles.</p><p>O ranking exclui custos acima do teto. Em empate, usa a outra prioridade e depois o menor custo. Aplicar altera as premissas sem salvar. Histórico e CSV registram o cenário selecionado, sem o teto e a prioridade.</p></details>
+</section>
+<section class="chart"><div class="tag">APRENDIZADO DE MÁQUINA • PROPOSTA ATIVA</div>
+<h2>O que a fila do dia 10 indica?</h2>
+<label for="early">Pendências no dia 10 <output id="observed"></output></label>
+<input id="early" type="range" step="1">
+<div class="pick"><strong id="forecast"></strong><p id="rule"></p></div>
+<div class="nxpair" id="errors"></div><p id="validation" class="hint"></p>
+<details><summary>Como a previsão foi testada?</summary><p>Uma árvore de regressão aprende um corte na fila do dia 10 para estimar a fila do dia 22. O treino usa os primeiros 200 meses simulados, com pelo menos 20 exemplos de cada lado do corte. Os 100 meses seguintes medem o erro absoluto médio em pedidos. A referência prevê a média do treino para qualquer fila.</p><p>O controle percorre o intervalo observado no treino. Se a árvore não superar a referência no teste, mostramos a média de referência. A previsão é experimental e não determina o ranking, que usa as simulações completas. Nenhum dado real foi usado para treinar ou validar o modelo.</p></details>
+</section>
 <details open><summary>Comparação mensal</summary><table><thead><tr><th>Indicador</th><th>Atual</th><th>Proposta</th></tr></thead><tbody id="rows"></tbody></table><div class="hint" id="range"></div></details></div></div>
 <details><summary>Como funciona o modelo?</summary>
 <p>Em cada mês, a demanda diária varia uniformemente entre 75% e 125% da média, arredondada para pedidos inteiros. O gerador usa a semente fixa 42. Cada par recebe as mesmas entradas. As filas começam vazias e passam de um dia para o seguinte, sem transferência entre meses.</p>
 <p>Os pedidos passam por cadastro, conferência e expedição, nessa ordem, podendo completar as três etapas no mesmo dia. As capacidades diárias são 125, 80 e 95 pedidos. A automação reduz o tempo de conferência em até 60%. A capacidade efetiva é a parte inteira de 80 ÷ [(1 − 0,6 × fração automatizada) × (1 + taxa de retrabalho)]. Cada retrabalho exige uma conferência extra em média ponderada. A operação atual tem 20% de retrabalho e nenhuma automação. O reforço aumenta a capacidade diária da expedição.</p>
 <p>Resultado incremental = entregas adicionais × margem por pedido − custo mensal total da mudança. O custo deve incluir licenças e reforço de pessoal. O cálculo supõe que cada entrega adicional gera margem no mês, sem descontar investimentos iniciais. Pedidos pendentes podem gerar receita futura. O intervalo exibido cobre os percentis 10 e 90 das simulações. A maior fila indica acúmulo, sem provar sua causa.</p>
 <p>Simulador com regras explícitas e dados sintéticos. Os resultados não representam uma previsão financeira validada. O CSV inclui as premissas, filas e resultados individuais.</p></details>
-<footer>Pedro Martelli &nbsp; / &nbsp; NEXUS 0.2.0 &nbsp; · &nbsp; Simulação de operações &nbsp; · &nbsp; Dados fictícios</footer></main>
+<footer>Pedro Martelli &nbsp; / &nbsp; NEXUS 0.3.0 &nbsp; · &nbsp; Simulação de operações &nbsp; · &nbsp; Dados fictícios</footer></main>
 <script>
 'use strict';
-function simulate([demand,auto,rework,boost,margin,cost],stop){
- let seed=42;
+function simulate([demand,auto,rework,boost,margin,cost],stop,extra=-1){
+ let seed=42;const samples=[];
  const runs=[],daily=[Array(22).fill(0),Array(22).fill(0)];
  for(let i=0;i<300;i++){
   const orders=Array.from({length:22},()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.round(demand*(.75+.5*seed/4294967296))});
@@ -54,19 +75,54 @@ function simulate([demand,auto,rework,boost,margin,cost],stop){
     q[0]+=n;
     const limits=[125,cap,t>=9&&t<9+stop?0:95+boost*k];
     for(let j=0;j<3;j++){
-     const out=Math.min(q[j],limits[j]);q[j]-=out;
+     const out=Math.min(q[j],limits[j]+(k&&j===extra&&limits[j]>0?10:0));q[j]-=out;
      if(j<2)q[j+1]+=out;else delivered+=out;
     }
     daily[k][t]+=(q[0]+q[1]+q[2])/300;
+    if(k&&t===9)samples.push([q[0]+q[1]+q[2]]);
     if(q[2]>0)days++;
    });
    return [...q,delivered,q[0]+q[1]+q[2],delivered*margin-cost*k,days,cap];
   });
-  runs.push(pair);
+  samples[i].push(pair[1][4]);runs.push(pair);
  }
  const mean=[0,1].map(k=>runs[0][k].map((_,j)=>runs.reduce((sum,r)=>sum+r[k][j],0)/runs.length));
  const gain=runs.map(r=>r[1][5]-r[0][5]).sort((a,b)=>a-b);
- return {mean,daily,runs,gain};
+ return {mean,daily,runs,gain,modelo:train(samples)};
+}
+function capacityTest(p,active){
+ return [0,1,2].map(j=>simulate(p,p[6],j).mean[1][3]-active.mean[1][3]);
+}
+function train(samples){
+ const fit=samples.slice(0,200).sort((a,b)=>a[0]-b[0]||a[1]-b[1]),test=samples.slice(200);
+ const total=fit.reduce((s,r)=>s+r[1],0),media=total/200;
+ let best=total**2/200,sum=0,limite=null,baixo=media,alto=media;
+ for(let i=1;i<=180;i++){
+  sum+=fit[i-1][1];
+  if(i<20||fit[i-1][0]===fit[i][0])continue;
+  const value=sum**2/i+(total-sum)**2/(200-i);
+  if(value>best+1e-8){best=value;limite=fit[i-1][0];baixo=sum/i;alto=(total-sum)/(200-i)}
+ }
+ const mae=f=>test.reduce((s,[x,y])=>s+Math.abs(y-f(x)),0)/100;
+ return {limite,baixo,alto,media,erro:mae(x=>limite===null||x<=limite?baixo:alto),referencia:mae(()=>media),minimo:fit[0][0],maximo:fit[199][0]};
+}
+function comparePlans(p,active,budget,goal){
+ const [d,a,r,b,m,c,s]=p;
+ const candidates=[['Operação atual',0,20,0,0],['Sua proposta',a,r,b,c],['Automação',70,8,0,6500],['Automação + reforço',70,8,20,8500]];
+ const rows=[];
+ for(const [name,auto,rework,boost,cost] of candidates){
+  const values=[d,auto,rework,boost,m,cost,s];
+  const current=values.join()===p.join();
+  if(rows.some(row=>row.values.join()===values.join()))continue;
+  const sim=current?active:cost===0&&name==='Operação atual'?null:simulate(values,s);
+  const out=sim?sim.mean[1]:active.mean[0];
+  const gain=out[5]-active.mean[0][5];
+  rows.push({name,values,current,cost,gain,queue:out[4],eligible:cost<=budget,
+    losses:sim?sim.gain.filter(v=>v<0).length:0});
+ }
+ const allowed=rows.filter(x=>x.eligible);
+ allowed.sort((x,y)=>(goal==='fila'?x.queue-y.queue||y.gain-x.gain:y.gain-x.gain||x.queue-y.queue)||x.cost-y.cost);
+ return {rows,best:allowed[0]};
 }
 </script>
 <script>
@@ -85,11 +141,15 @@ function render(serverResult=null){
  result=serverResult || simulate(params,params[6]);const {mean:[a,b],gain}=result,delta=b[5]-a[5],diff=b[3]-a[3];
  $('stats').innerHTML=[['Saldo incremental',money(delta),'Após o custo mensal'],['Entregas',fmt(b[3]),signed(diff)+' em relação ao atual'],['Pendências',fmt(b[4]),'Atual · '+fmt(a[4])]].map(([title,value,sub],i)=>'<section><small>'+title.toUpperCase()+'</small><strong '+(!i&&delta<0?'style="color:var(--gold)"':'')+'>'+value+'</strong><span>'+sub+'</span></section>').join('');
  const names=['Cadastro','Conferência','Expedição'],max=Math.max(...b.slice(0,3)),hot=b.indexOf(max);
- $('flow').innerHTML=names.map((name,i)=>'<div class="'+(i===hot&&max>=.5?'hot':'')+'"><b>'+name+'</b><small>'+fmt(a[i])+' → '+fmt(b[i])+' pedidos</small></div>').join('');
+ $('flow').innerHTML=names.map((name,i)=>'<div class="'+(i===hot&&max>=.5?'hot':'')+'"><b>'+name+'</b><small>'+fmt(a[i])+' → '+fmt(b[i])+(Math.round(b[i])===1?' pedido':' pedidos')+'</small></div>').join('');
  $('note').textContent=(max<.5?'A proposta praticamente zera a fila final.':names[hot]+' concentra a maior fila da proposta. '+['Teste uma demanda menor para avaliar o limite de cadastro.','Teste mais automação ou menos retrabalho.','Teste mais capacidade diária na expedição e ajuste o custo mensal.'][hot])+' '+(delta<0?'O ganho em entregas não cobre o custo mensal.':diff>0?'O custo mensal máximo para empatar é '+money(diff*params[4])+'.':'');
  $('rows').innerHTML=['Fila no cadastro','Fila na conferência','Fila na expedição','Pedidos entregues','Total pendente','Margem após mudança','Dias com fila na expedição','Conferências por dia (limite)'].map((name,i)=>{const f=i===5?money:fmt;return '<tr><td>'+name+'</td><td>'+f(a[i])+'</td><td>'+f(b[i])+'</td></tr>'}).join('');
  $('range').textContent='Saldo incremental entre '+money(gain[29])+' e '+money(gain[269])+' nos 80% centrais dos meses simulados. Valores médios arredondados.';
- draw()
+ const effects=capacityTest(params,result);
+ const peak=Math.max(...effects);
+ const top=names.filter((_,i)=>effects[i]===peak).join(' e ');
+ $('impact').textContent=(peak===0?'Nenhum reforço isolado elevou as entregas.':'Maior ganho em '+top+'. ')+names.map((n,i)=>n+' +'+effects[i].toLocaleString('pt-BR',{maximumFractionDigits:2})).join(' · ')+ ' entregas/mês.';
+ draw();recommend();explain(true)
 }
 function draw(){
  const svg=$('plot'),w=Math.max(245,svg.clientWidth),h=206,series=result.daily,top=Math.ceil(Math.max(1,...series.flat())/4)*4;
@@ -110,10 +170,34 @@ $('csv').onclick=()=>{
  const lines=result.runs.flatMap((pair,i)=>pair.map((r,k)=>[i+1,k?'Proposta':'Atual',...(k?params:[params[0],0,20,0,params[4],0,params[6]]),...r,k?r[5]-pair[0][5]:0]));
  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff'+[head,...lines].map(l=>l.join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));link.download='NEXUS-cenarios.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
 };
+function recommend(){
+ const budget=+$('budget').value,goal=$('goal').value;
+ $('cap').textContent=money(budget);
+ const {rows,best}=comparePlans(params,result,budget,goal);
+ $('plans').innerHTML=rows.map(r=>'<tr class="'+(r===best?'win':'')+'"><td>'+r.name+(r.current?' • ativa':'')+(r.eligible?'':' • acima do teto')+'</td><td>'+money(r.cost)+'</td><td>'+money(r.gain)+'</td><td>'+fmt(r.queue)+'</td><td>'+r.losses+'/300</td></tr>').join('');
+ $('winner').textContent=best.name+' · '+money(best.gain)+' de saldo mensal';
+ const diff=best.queue-result.mean[0][4];
+ $('reason').textContent=(goal==='fila'?'Menor fila':'Maior saldo')+' entre as estratégias dentro do teto de '+money(budget)+'. '+fmt(best.queue)+(Math.round(best.queue)===1?' pedido pendente em média (':' pedidos pendentes em média (')+signed(diff)+' frente à operação atual). '+(best.gain<0?'Atenção, a redução da fila vem com perda de margem. ':best===rows[0]?'Nenhuma mudança elegível melhora o critério com os desempates adotados. ':'')+(params[5]>budget?'Sua proposta excede o orçamento.':'');
+ $('apply').disabled=best.current;
+ $('apply').textContent=best.current?'Estratégia já aplicada':'Aplicar estratégia';
+ $('apply').onclick=()=>{fields.forEach((_,i)=>$('v'+i).value=best.values[i]);$('fault').value=best.values[6];render()};
+}
+function explain(reset=false){
+ const m=result.modelo,slider=$('early'),f=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:2});
+ if(reset){slider.min=m.minimo;slider.max=m.maximo;slider.value=Math.round(result.daily[1][9]);slider.disabled=m.maximo===m.minimo}
+ const x=+slider.value,ok=m.erro<m.referencia-1e-8&&m.limite!==null,lower=x<=m.limite;
+ $('observed').textContent=fmt(x);
+ const predicted=Math.round(ok?(lower?m.baixo:m.alto):m.media);
+ $('forecast').textContent=fmt(predicted)+(predicted===1?' pedido previsto':' pedidos previstos')+' no fim do mês';
+ $('rule').textContent=ok?'A fila informada '+(lower?'é menor ou igual a ':'supera ')+fmt(m.limite)+' pedidos, o corte aprendido. A estimativa é a média final dos meses de treino desse grupo.':'A média do treino foi usada porque a árvore não reduziu o erro no teste.';
+ $('errors').innerHTML=[['Erro da árvore',m.erro],['Erro da referência',m.referencia]].map(([label,v])=>'<div><small>'+label+'</small><br><b>'+f(v)+' pedidos</b></div>').join('');
+ $('validation').textContent='Teste em 100 meses simulados. '+(ok?'A árvore reduziu o erro médio em '+f(100*(1-m.erro/m.referencia))+'%.':'A referência foi mantida.')+' A previsão não altera a estratégia.';
+}
+$('goal').onchange=recommend;$('budget').oninput=recommend;$('early').oninput=()=>explain();
 $('inputs').oninput=()=>render();$('fault').onchange=()=>render();$('reset').onclick=()=>choose(0);window.onresize=draw;choose(0);
 const online=document.documentElement.dataset.api==='on';
 const key='nexus.v2.cenarios', keys=['demanda','automacao','retrabalho','reforco','margem','custo','parada'];
-$('mode').textContent=online?'0.2.0 · FASTAPI + POSTGRESQL':'0.2.0 · HISTÓRICO NESTE NAVEGADOR';
+$('mode').textContent=online?'0.3.0 · FASTAPI + POSTGRESQL':'0.3.0 · HISTÓRICO NESTE NAVEGADOR';
 $('docs').hidden=!online;
 $('save').textContent=online?'Calcular e salvar no servidor':'Salvar cenário';
 const statusText=t=>$('feedback').textContent=t;
@@ -123,7 +207,7 @@ async function request(path,body){
  return response.json()
 }
 function localList(){return JSON.parse(localStorage.getItem(key)||'[]')}
-function busy(state){for(const el of document.querySelectorAll('#save,#presets button,#records button,#inputs input,#reset,#fault'))el.disabled=state}
+function busy(state){for(const el of document.querySelectorAll('#save,#apply,#presets button,#records button,#inputs input,#reset,#fault'))el.disabled=state;if(!state)recommend()}
 async function restore(item){
  busy(true);
  try{
