@@ -27,15 +27,19 @@ const specs = [
  {id:"quantum",name:"Quantum Lab",desc:"Modelo educativo proposto em desenvolvimento: simulação de qubits, portas, probabilidades e medições.",
  nodes:[["web","Editor de circuito","Interface educativa","Escolha do estado e sequência de portas."],["service","Modelo quântico","Qubit / portas","Representa estados e operações."],["service","Simulador","Probabilidades","Calcula a distribuição prevista."],["web","Medição","Histograma","Apresenta frequências e diferenças amostrais."]],
  edges:[[0,1,"Circuito","Modelo matemático"],[1,2,"Estado evoluído","Modelo matemático"],[3,2,"Amostragem","Modelo matemático"]],
- req:"Comparar probabilidades teóricas e frequências amostrais.",adr:["Escopo inicial de um qubit","O simulador é educativo e precisa de experimentos reproduzíveis.","Começar com um qubit e portas básicas, antes de ampliar a complexidade."]}
+ req:"Comparar probabilidades teóricas e frequências amostrais.",adr:["Escopo inicial de um qubit","O simulador é educativo e precisa de experimentos reproduzíveis.","Começar com um qubit e portas básicas, antes de ampliar a complexidade."]},
+ {id:"nexus",name:"NEXUS",desc:"Simulação no navegador com dados sintéticos. Os componentes são funções locais do mesmo arquivo HTML.",
+ nodes:[["web","Premissas","HTML e JavaScript","Demanda, custos, automação e falhas."],["service","Motor de filas","JavaScript","Simula 300 pares de meses com semente 42."],["web","Indicadores","SVG e HTML","Compara filas, entregas e margens."],["web","Exportação","Blob e CSV","Gera 600 registros no dispositivo."]],
+ edges:[[0,1,"Parâmetros","Chamada local"],[1,2,"Médias e percentis","Memória"],[1,3,"Resultados pareados","Memória"]],
+ req:"Reproduzir os resultados com a mesma entrada e conservar o total de pedidos.",adr:["Comparação pareada","A variação da demanda afeta o tamanho das filas.","Usar a mesma série de pedidos para as duas operações em cada mês."]}
 ];
 export function seedProjects(){
  const date="2026-12-28T00:00:00.000Z";
- return specs.map(s=>({id:s.id,name:s.name,description:s.desc,revision:1,created_at:date,updated_at:date,model:{
+ return specs.map(s=>({id:s.id,name:s.name,description:s.desc,revision:1,created_at:s.id==="nexus"?"2026-12-30T00:00:00.000Z":date,updated_at:s.id==="nexus"?"2026-12-30T00:00:00.000Z":date,model:{
   schema_version:"1.0",
   elements:s.nodes.map(([kind,name,technology,description],i)=>({id:s.id+"-n"+i,kind,name,technology,description,x:30+(i%2)*235,y:35+Math.floor(i/2)*142,replicas:1,public:false})),
   relationships:s.edges.map(([a,b,label,protocol],i)=>({id:s.id+"-r"+i,source:s.id+"-n"+a,target:s.id+"-n"+b,label,protocol})),
-  requirements:[{id:s.id+"-req",title:s.req,type:"Funcional",status:"Pendente",element_id:s.id+"-n0"}],
-  decisions:[{id:s.id+"-adr",title:s.adr[0],context:s.adr[1],decision:s.adr[2],status:"Proposta"}]
+  requirements:[{id:s.id+"-req",title:s.req,type:"Funcional",status:s.id==="nexus"?"Atendido":"Pendente",element_id:s.id+"-n0"}],
+  decisions:[{id:s.id+"-adr",title:s.adr[0],context:s.adr[1],decision:s.adr[2],status:s.id==="nexus"?"Aceita":"Proposta"}]
  }}));
 }
