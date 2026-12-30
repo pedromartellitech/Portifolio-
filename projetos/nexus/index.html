@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXUS • Simulador de operações | Pedro Martelli</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a1016;color:#eff4f6;font:15px/1.5 system-ui,sans-serif;--gold:#ffab70;--ice:#68d9e7;--line:#293641;--mut:#a2b3c0}main,header{max-width:1280px;margin:auto;padding:20px 4%}header,.row,label,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid var(--line)}b.logo{letter-spacing:4px;font-size:19px;display:flex;align-items:center;gap:12px}small,.tag,output{font:12px/1.5 Consolas,monospace;letter-spacing:1px;color:var(--mut)}.tag,output{color:var(--gold)}h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.052em;line-height:1.09;margin:10px 0}h2{font-size:17px;margin:0;letter-spacing:-.02em}p{color:var(--mut);margin:6px 0 16px}button,select{background:#17232d;border:1px solid #354654;color:inherit;padding:10px 14px;border-radius:7px;font:600 13px system-ui;cursor:pointer}button:hover,select:hover{border-color:var(--ice)}button.on{background:var(--gold);color:#16181b;border-color:var(--gold)}nav{justify-content:start;margin:10px 0 20px;gap:7px}.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px}section,aside,details{background:#111b24;border:1px solid var(--line);border-radius:14px;padding:21px}aside{align-self:start}label{margin:19px 0 5px;font-size:14px}input{width:100%;accent-color:var(--gold);cursor:pointer;margin:0}select{width:100%}hr{border:none;border-top:1px solid var(--line);margin:19px 0}output{font-weight:bold;letter-spacing:0;font-size:14px}.stats,.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stats section{padding:16px}.stats strong{display:block;font-size:clamp(21px,2vw,29px);letter-spacing:-.04em;margin:5px 0;color:var(--ice)}.stats span,footer,.hint{color:var(--mut);font-size:13px}.chart{margin-top:15px;background:radial-gradient(ellipse at 80% 0%,#162937,transparent 60%),#101a23}.legend{font-size:12px;color:var(--mut)}i{display:inline-block;width:10px;height:10px;background:var(--ice);margin:0 4px;border-radius:2px}i.prev{background:#74889c}#plot{display:block;width:100%;margin-top:10px}.flow{margin-top:18px}.flow div{border-top:2px solid #364e60;padding:10px 0}.flow b{display:block;font-size:14px}.flow small{letter-spacing:0}.flow div.hot{color:var(--gold);border-color:var(--gold)}#note{border-left:3px solid var(--gold);padding:12px 16px;background:#242323;font-size:14px;color:#f3dfd2;margin:12px 0 0}details{margin-top:15px}summary{cursor:pointer;font-weight:600}table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}td,th{padding:9px 3px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}footer{padding:22px 0}button#reset{border:none;background:none;color:var(--ice);padding:0}a{color:var(--ice)}@media(max-width:920px){.layout{grid-template-columns:1fr}#inputs{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}aside{padding:16px}}@media(max-width:590px){.stats{grid-template-columns:1fr;gap:6px}.stats section{display:flex;align-items:center;justify-content:space-between;padding:10px;flex-wrap:wrap}.stats span{width:100%}.stats strong{margin:0}.chart,details{padding:13px}#inputs{display:block}header small{display:none}.flow{gap:7px}.flow b,td,th{font-size:12px}nav button{padding:8px}.flow small{font-size:11px}label{margin-top:13px}}
+</style>
+<header><b class="logo"><svg width="34" height="32" viewBox="0 0 34 32" aria-hidden="true"><path d="M2 27V5h5l20 22h5V5" stroke="#ffab70" stroke-width="4" fill="none"/><path d="M3 27h6l4-5M21 10l4-5h6" stroke="#68d9e7" stroke-width="4" fill="none"/></svg>NEXUS</b><small>LABORATÓRIO DE ENGENHARIA &nbsp; / &nbsp; PEDRO MARTELLI</small><button id="csv">↓ Exportar CSV</button></header>
+<main><div class="tag">EXPERIMENTO 01 &nbsp; / &nbsp; DISTRIBUIDORA FICTÍCIA</div>
+<h1>Onde os pedidos travam?</h1><p>Teste a automação da conferência e acompanhe o efeito na expedição durante 22 dias úteis.</p>
+<nav id="presets"></nav>
+<div class="layout"><aside><div class="row"><h2>Premissas</h2><button id="reset">Restaurar</button></div><div id="inputs"></div>
+<hr><label for="fault">Falha na expedição</label><select id="fault"><option value="0">Sem interrupção</option><option value="1">Parada no dia 10</option><option value="3">Parada do dia 10 ao 12</option></select>
+<p class="hint" style="margin:14px 0 0">A demanda e a interrupção valem para os dois cenários. As outras mudanças afetam apenas a proposta.</p></aside>
+<div aria-live="polite"><div class="stats" id="stats"></div>
+<section class="chart"><div class="row"><h2>Pedidos pendentes por dia</h2><div class="legend"><i class="prev"></i> Atual &nbsp; <i></i> Proposta</div></div>
+<svg id="plot" role="img" aria-label="Média de pedidos pendentes ao fim de cada dia útil"></svg>
+<div class="row"><h2>Fila final por etapa</h2><small>MÉDIA DE 300 MESES SIMULADOS</small></div><div id="flow" class="flow"></div><p id="note"></p></section>
+<details open><summary>Comparação mensal</summary><table><thead><tr><th>Indicador</th><th>Atual</th><th>Proposta</th></tr></thead><tbody id="rows"></tbody></table><div class="hint" id="range"></div></details></div></div>
+<details><summary>Como funciona o modelo?</summary>
+<p>Em cada mês, a demanda diária varia uniformemente entre 75% e 125% da média, arredondada para pedidos inteiros. O gerador usa a semente fixa 42. Cada par recebe as mesmas entradas. As filas começam vazias e passam de um dia para o seguinte, sem transferência entre meses.</p>
+<p>Os pedidos passam por cadastro, conferência e expedição, nessa ordem, podendo completar as três etapas no mesmo dia. As capacidades diárias são 125, 80 e 95 pedidos. A automação reduz o tempo de conferência em até 60%. A capacidade efetiva é a parte inteira de 80 ÷ [(1 − 0,6 × fração automatizada) × (1 + taxa de retrabalho)]. Cada retrabalho exige uma conferência extra em média ponderada. A operação atual tem 20% de retrabalho e nenhuma automação. O reforço aumenta a capacidade diária da expedição.</p>
+<p>Resultado incremental = entregas adicionais × margem por pedido − custo mensal total da mudança. O custo deve incluir licenças e reforço de pessoal. O cálculo supõe que cada entrega adicional gera margem no mês, sem descontar investimentos iniciais. Pedidos pendentes podem gerar receita futura. O intervalo exibido cobre os percentis 10 e 90 das simulações. A maior fila indica acúmulo, sem provar sua causa.</p>
+<p>Simulador local com regras explícitas e dados sintéticos. Os resultados não representam uma previsão financeira validada. O CSV inclui as premissas, filas e resultados individuais.</p></details>
+<footer>Pedro Martelli &nbsp; / &nbsp; NEXUS 0.1.0 &nbsp; · &nbsp; Simulação em JavaScript &nbsp; · &nbsp; Dados fictícios</footer></main>
+<script>
+'use strict';
+function simulate([demand,auto,rework,boost,margin,cost],stop){
+ let seed=42;
+ const runs=[],daily=[Array(22).fill(0),Array(22).fill(0)];
+ for(let i=0;i<300;i++){
+  const orders=Array.from({length:22},()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.round(demand*(.75+.5*seed/4294967296))});
+  const pair=[0,1].map(k=>{
+   const cap=Math.floor(80/((1-.006*auto*k)*(1+(k?rework:20)/100)));
+   const q=[0,0,0];let delivered=0,days=0;
+   orders.forEach((n,t)=>{
+    q[0]+=n;
+    const limits=[125,cap,t>=9&&t<9+stop?0:95+boost*k];
+    for(let j=0;j<3;j++){
+     const out=Math.min(q[j],limits[j]);q[j]-=out;
+     if(j<2)q[j+1]+=out;else delivered+=out;
+    }
+    daily[k][t]+=(q[0]+q[1]+q[2])/300;
+    if(q[2]>0)days++;
+   });
+   return [...q,delivered,q[0]+q[1]+q[2],delivered*margin-cost*k,days,cap];
+  });
+  runs.push(pair);
+ }
+ const mean=[0,1].map(k=>runs[0][k].map((_,j)=>runs.reduce((sum,r)=>sum+r[k][j],0)/runs.length));
+ const gain=runs.map(r=>r[1][5]-r[0][5]).sort((a,b)=>a-b);
+ return {mean,daily,runs,gain};
+}
+</script>
+<script>
+const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString('pt-BR'),money=n=>'R$ '+fmt(n),signed=n=>(Math.round(n)>0?'+':'')+fmt(n);
+const fields=[['Pedidos por dia',40,180,5],['Automação',0,100,5],['Retrabalho',0,50,1],['Expedição extra por dia',0,70,5],['Margem por pedido',1,100,1],['Custo mensal',0,40000,500]];
+const presets=[['Automatizar',100,70,8,0,25,6500,0],['Equilibrar equipes',100,70,8,20,25,8500,0],['Pico de demanda',150,90,5,25,25,10000,0],['Interrupção de 3 dias',100,70,8,0,25,6500,3],['Sem mudanças',100,0,20,0,25,0,0]];
+$('inputs').innerHTML=fields.map(([name,min,max,step],i)=>'<div><label for="v'+i+'">'+name+'<output id="o'+i+'"></output></label><input id="v'+i+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'"></div>').join('');
+presets.forEach(([name],i)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>choose(i);$('presets').append(b)});
+function choose(i){fields.forEach((_,j)=>$('v'+j).value=presets[i][j+1]);$('fault').value=presets[i][7];render()}
+let result,params;
+function render(){
+ params=fields.map((_,i)=>+$('v'+i).value);params.push(+$('fault').value);
+ [...$('presets').children].forEach((b,i)=>{let active=params.every((v,j)=>v===presets[i][j+1]);b.classList.toggle('on',active);b.setAttribute('aria-pressed',active)});
+ fields.forEach((_,i)=>$('o'+i).textContent=i>=4?money(params[i]):params[i]+(i===1||i===2?'%':''));
+ result=simulate(params,params[6]);const {mean:[a,b],gain}=result,delta=b[5]-a[5],diff=b[3]-a[3];
+ $('stats').innerHTML=[['Saldo incremental',money(delta),'Após o custo mensal'],['Entregas',fmt(b[3]),signed(diff)+' em relação ao atual'],['Pendências',fmt(b[4]),'Atual · '+fmt(a[4])]].map(([title,value,sub],i)=>'<section><small>'+title.toUpperCase()+'</small><strong '+(!i&&delta<0?'style="color:var(--gold)"':'')+'>'+value+'</strong><span>'+sub+'</span></section>').join('');
+ const names=['Cadastro','Conferência','Expedição'],max=Math.max(...b.slice(0,3)),hot=b.indexOf(max);
+ $('flow').innerHTML=names.map((name,i)=>'<div class="'+(i===hot&&max>=.5?'hot':'')+'"><b>'+name+'</b><small>'+fmt(a[i])+' → '+fmt(b[i])+' pedidos</small></div>').join('');
+ $('note').textContent=(max<.5?'A proposta praticamente zera a fila final.':names[hot]+' concentra a maior fila da proposta. '+['Teste uma demanda menor para avaliar o limite de cadastro.','Teste mais automação ou menos retrabalho.','Teste mais capacidade diária na expedição e ajuste o custo mensal.'][hot])+' '+(delta<0?'O ganho em entregas não cobre o custo mensal.':diff>0?'O custo mensal máximo para empatar é '+money(diff*params[4])+'.':'');
+ $('rows').innerHTML=['Fila no cadastro','Fila na conferência','Fila na expedição','Pedidos entregues','Total pendente','Margem após mudança','Dias com fila na expedição','Conferências por dia (limite)'].map((name,i)=>{const f=i===5?money:fmt;return '<tr><td>'+name+'</td><td>'+f(a[i])+'</td><td>'+f(b[i])+'</td></tr>'}).join('');
+ $('range').textContent='Saldo incremental entre '+money(gain[29])+' e '+money(gain[269])+' nos 80% centrais dos meses simulados. Valores médios arredondados.';
+ draw()
+}
+function draw(){
+ const svg=$('plot'),w=Math.max(245,svg.clientWidth),h=206,series=result.daily,top=Math.ceil(Math.max(1,...series.flat())/4)*4;
+ const x=i=>44+i*(w-60)/21,y=v=>174-152*v/top;
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);
+ let html='<g fill="#a2b3c0" font-size="11" font-family="monospace">';
+ for(let i=0;i<=4;i++){let n=i*top/4;html+='<path d="M44 '+y(n)+'H'+(w-16)+'" stroke="#30404c"/><text x="38" y="'+(y(n)+4)+'" text-anchor="end">'+fmt(n)+'</text>'}
+ for(let i of [0,4,9,14,18,21])html+='<text x="'+x(i)+'" y="195" text-anchor="middle">'+(i+1)+'</text>';
+ if(params[6])html+='<rect x="'+x(8.5)+'" width="'+(x(params[6])-x(0))+'" y="14" height="160" fill="#ffab70" opacity=".16"/>';
+ series.forEach((s,k)=>{let path=s.map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join(' ');
+ if(k)html+='<path d="'+path+'V174H44Z" fill="#68d9e7" opacity=".09"/>';
+ html+='<path d="'+path+'" fill="none" stroke="'+(k?'#68d9e7':'#899eb0')+'" stroke-width="3"/>'});
+ series[0].forEach((_,i)=>html+='<rect x="'+(x(i)-(w-60)/42)+'" width="'+(w-60)/21+'" height="180" fill="transparent"><title>Dia '+(i+1)+' · Atual '+fmt(series[0][i])+' · Proposta '+fmt(series[1][i])+'</title></rect>');
+ svg.innerHTML=html+'</g>';
+}
+$('csv').onclick=()=>{
+ const head=['Mês','Cenário',...fields.map(f=>f[0]),'Dias de parada','Fila cadastro','Fila conferência','Fila expedição','Entregues','Pendentes','Margem líquida da mudança','Dias com fila na expedição','Limite conferência','Saldo incremental'];
+ const lines=result.runs.flatMap((pair,i)=>pair.map((r,k)=>[i+1,k?'Proposta':'Atual',...(k?params:[params[0],0,20,0,params[4],0,params[6]]),...r,k?r[5]-pair[0][5]:0]));
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff'+[head,...lines].map(l=>l.join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));link.download='NEXUS-cenarios.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+};
+$('inputs').oninput=render;$('fault').onchange=render;$('reset').onclick=()=>choose(0);window.onresize=draw;choose(0);
+</script></html>
