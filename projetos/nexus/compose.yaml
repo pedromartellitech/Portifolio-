@@ -1,0 +1,34 @@
+name: nexus-lab
+services:
+  banco:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: nexus
+      POSTGRES_DB: nexus
+      POSTGRES_PASSWORD: ${NEXUS_PASSWORD:?Crie o arquivo .env conforme o README}
+    volumes:
+      - dados:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U nexus -d nexus"]
+      interval: 3s
+      timeout: 4s
+      retries: 30
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8787:8000"
+    environment:
+      PGHOST: banco
+      PGUSER: nexus
+      PGDATABASE: nexus
+      PGPASSWORD: ${NEXUS_PASSWORD:?Crie o arquivo .env conforme o README}
+    depends_on:
+      banco:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/saude',timeout=3)"]
+      interval: 4s
+      timeout: 5s
+      retries: 20
+volumes:
+  dados:

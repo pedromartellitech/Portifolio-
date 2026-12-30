@@ -12,6 +12,11 @@ function read(){
  const entry=seedProjects().find(p=>p.id==="nexus");
  if(entry){if(!x.projects.some(p=>p.id==="nexus"))x.projects.push(entry);x.nexusAdded=true;write(x)}
  }
+ const original=x.projects.find(p=>p.id==="nexus");
+ if(original?.revision===1 && original.description==="Simulação no navegador com dados sintéticos. Os componentes são funções locais do mesmo arquivo HTML."){
+ const latest=seedProjects().find(p=>p.id==="nexus");
+ if(latest && latest.description!==original.description){Object.assign(original,latest,{revision:2});write(x)}
+ }
  return x;
  }throw Error("Formato inválido")}}
  catch{throw Error("Não foi possível ler os projetos locais. Exporte ou limpe o armazenamento deste site antes de reiniciar.")}
