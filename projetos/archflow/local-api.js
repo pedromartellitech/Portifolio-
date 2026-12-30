@@ -7,9 +7,15 @@ const key=()=>crypto.randomUUID();
 export function storageMode(){try{const probe=KEY+".probe";localStorage.setItem(probe,"1");localStorage.removeItem(probe);return "navegador"}catch{return "sessão"}}
 function read(){
  if(storageMode()==="sessão"){return clone(temporary??(temporary={projects:seedProjects(),snapshots:{}}))}
- try{const raw=localStorage.getItem(KEY);if(raw){const x=JSON.parse(raw);if(Array.isArray(x.projects)&&x.snapshots&&typeof x.snapshots==="object")return x;throw Error("Formato inválido")}}
+ try{const raw=localStorage.getItem(KEY);if(raw){const x=JSON.parse(raw);if(Array.isArray(x.projects)&&x.snapshots&&typeof x.snapshots==="object"){
+ if(!x.nexusAdded){
+ const entry=seedProjects().find(p=>p.id==="nexus");
+ if(entry){if(!x.projects.some(p=>p.id==="nexus"))x.projects.push(entry);x.nexusAdded=true;write(x)}
+ }
+ return x;
+ }throw Error("Formato inválido")}}
  catch{throw Error("Não foi possível ler os projetos locais. Exporte ou limpe o armazenamento deste site antes de reiniciar.")}
- return {projects:seedProjects(),snapshots:{}};
+ return {projects:seedProjects(),snapshots:{},nexusAdded:true};
 }
 function write(data){
  if(storageMode()==="sessão"){temporary=clone(data);return}
